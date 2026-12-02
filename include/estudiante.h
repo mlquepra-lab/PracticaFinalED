@@ -9,40 +9,80 @@
 #include <iostream>
 #include <string>
 #include <set>
-#include <utility>
 
 using namespace std;
 
 class Estudiante{
     private:
-        pair<unsigned,char> dni;
+        string id;
         string nombre;
-        string apellidos;
+        string apellido1;
+        string apellido2;
     
+
+    /**
+    * @brief Modificador de id.
+    * @param i Nuevo id.
+    */
+    void setId(const string& i);
+    
+    String limpiarEspacios(const string& cadena);
+
     public:
 
     /** 
-    * @brief  Constructor con parametros de estudiante
-    * @param dni DNI del estudiante (unicidad controlarlada en SistemaMatriculas)
-    * @param nombre Nombre del estudiante.
-    * @param apellidos Apellidos del estudiante.
+    * @brief  Constructor con parametros de estudiante.
+    * @param i Código identificador único del estudiante.
+    * @param nom Nombre del estudiante.
+    * @param ape Apellidos del estudiante.
     */
-    Estudiante(string& dni, string& nombre, string& apellidos);
+    Estudiante(string& i, string& nom, string& ape1, string& ape2);
 
     /**
-    * 
+    * @brief Consultor de id.
+    * @return Valor de id.
     */
-    int getDni() const;
+    int getId() const;
 
+    /**
+    * @brief Consultor de nombre.
+    * @return Cadena de nombre.
+    */
     string getNombre() const;
 
-    string getApellidos() const;
+    /**
+    * @brief Consultor de apellido1.
+    * @return Cadena de apellido1.
+    */
+    string getApellido1() const;
 
+    /**
+    * @brief Consultor de apellido2.
+    * @return Cadena de apellido2.
+    */
+    string getApellido2() const;
+
+    /**
+    * @brief Consultor de nombre y apellidos.
+    * @return Cadena con el nombre y los apellidos.
+    */
     string getNomCompleto() const;
 
-    void setDni(string& dni);
-    void setNombre(const string& nombre);
-    void setApellidos(const string& apellidos);
+
+    // ! SI MODIFICO ALGO ROMPO ORDEN
+    /**
+    * @brief Modificador de nombre.
+    * @param nombre Nuevo nombre.
+    */
+    void setNombre(const string& nom);
+
+    /**
+    * @brief Modificador de apellidos.
+    * @param ap Nuevos apellidos.
+    */
+    void setApellidos(const string& ap);
+
+    bool operator < (const Estudiante &otro) const;
 
 }
 

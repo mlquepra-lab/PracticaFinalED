@@ -4,13 +4,13 @@
 
 using namespace std;
 
-Estudiante::Estudiante(string& dni, string& nombre, string& apellidos){
-    setDni(dni);
+Estudiante::Estudiante(string& i, string& nom, string& ape){
+    setId(dni);
     setNombre(nombre);
     setApellidos(apellidos);
 }
 
-pair<unsigned,char> Estudiante::getDni() const{
+String Estudiante::getId() const{
     return id;
 }
 
@@ -26,10 +26,12 @@ string Estudiante::getNomCompleto() const{
     return nombre + " " + apellidos;
 }
 
-void Estudiante::setDni(string& dni) {
+
+// ! MODIFICAR 
+void Estudiante::setId(string &i) {
 
     // Comprobar que no se pase un valor vacio o un dni no util
-    if (!dni.empty() && dni.length() == 9) {
+    if (!i.empty() && i.length() == 9) {
 
         int num = stoi(dni.substr(0, 8));
         string letra = dni.substr(8, 1);
@@ -45,14 +47,50 @@ void Estudiante::setDni(string& dni) {
     }
 }
 
-void Estudiante::setNombre(const string& nombre){
-    if (!nombre.empty() && nombre.length() >= 3){
-        this->nombre = nombre;
-    }
+void Estudiante::setNombre(const string& nom){
+    if (!nom.empty())
+        nombre = nom;
+    else
+        nombre = "John";
 }
 
-void Estudiante::setApellidos(const string& apellidos){
-    if (!apellidos.empty()){
-        this->apellidos = apellidos;
-    }
+void Estudiante::setApellidos(const string& ap){
+    if (!ap.empty())
+        this->apellidos = ap;
+    else
+        apellidos = "Doe";
+}
+
+// ! REVISAR IMPLEMENTACIÓN
+bool operator < (const Estudiante &otro) const
+{
+    // * Doy por hecho cadenas limpias
+    bool menor = false;
+    if (!menor && nombre < otro.nombre)
+        menor = true;
+    else if (!menor && apellido1 < otro.apellido1 && !menor)
+        menor = true;
+    else if (!menor && apellido2 < otro.apellido2 && !menor)
+        menor = true;
+    else if (!menor && id < otro.id && !menor)
+        menor = true;
+
+    return menor;
+}
+
+// ! TERMINAR
+string Estudiante::limpiarEspacios(const string& cadena)
+{
+    string limpio = cadena;
+    int contador=0;
+    while (contador < limpio.size()) {
+        if(limpio[contador] == ' ') {
+            for (int aux=contador;aux<(limpio.size()-1);aux++)
+                limpio[aux]=limpio[aux+1];
+            contador--;
+        }
+        contador++;
+    }   
+
+    return limpio;
 }
