@@ -9,12 +9,13 @@
 #include <iostream>
 #include <string>
 #include <set>
+#include <utility>
 
 using namespace std;
 
 class Estudiante{
     private:
-        string dni;
+        pair<unsigned,char> dni;
         string nombre;
         string apellidos;
     
