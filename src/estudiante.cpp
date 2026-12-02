@@ -10,7 +10,7 @@ Estudiante::Estudiante(string& dni, string& nombre, string& apellidos){
     setApellidos(apellidos);
 }
 
-pair<unsigned,char> Estudiante::getDni() const{
+int Estudiante::getDni() const{
     return id;
 }
 
