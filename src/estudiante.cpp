@@ -78,19 +78,70 @@ bool operator < (const Estudiante &otro) const
     return menor;
 }
 
-// ! TERMINAR
-string Estudiante::limpiarEspacios(const string& cadena)
+std::vector<string> Estudiante::extraerPalabras(const string& cadena)
 {
-    string limpio = cadena;
-    int contador=0;
-    while (contador < limpio.size()) {
-        if(limpio[contador] == ' ') {
-            for (int aux=contador;aux<(limpio.size()-1);aux++)
-                limpio[aux]=limpio[aux+1];
-            contador--;
-        }
-        contador++;
-    }   
+    vector<string> palabras;
+    string palabra = "";
+    bool inicio = false;
 
-    return limpio;
+    for(int i=0; i<cadena.size();i++) {
+        if (cadena[i] == ' '){
+            if(inicio) {
+                palabras.push_back(palabra);
+                inicio = false;
+                palabra = "";
+            }
+                
+        }
+        if(cadena[i] != ' '){
+            inicio=true;
+            palabra += cadena[i];
+        }
+    }
+    
+    if(inicio)
+        palabras.push_back(palabra);
+
+    return palabras;
+
+}
+
+// * Implementar << y >> 
+istream& operator>>(istream &is, Estudiante &es){
+    string linea;
+    int palabras_necesarias=4;
+    getline(is >> ws, linea);
+    vector<string> palabras = es.extraerPalabras(linea);
+
+    //Retornamos flujo si el número de palabras no es suficiente
+    if(palabras.size()<4)
+        return is;
+    
+    es.apellido1=palabras[0];
+    es.apellido2=palabras[1];
+    
+    es.nombre="";
+    for(int i=2;i<palabras.size()-1;i++){
+        if (i>2)
+            es.nombre+=" "; 
+        es.nombre+=palabras[i];
+        
+    }
+
+    es.id=palabras[palabras.size()-1];
+    
+    return is;
+
+}
+
+
+ostream& operator<<(ostream &os, const Estudiante &es){
+    Dictionary::const_iterator it;
+
+    for(it = dic.begin(); it != dic.end(); it++){
+        os << *it;
+        os << "\n";
+    }
+
+    return os;
 }

@@ -10,23 +10,22 @@
 #include <string>
 #include <set>
 
-using namespace std;
-
 class Estudiante{
     private:
-        string id;
-        string nombre;
-        string apellido1;
-        string apellido2;
+        std::string id;
+        std::string nombre;
+        std::string apellido1;
+        std::string apellido2;
     
 
     /**
     * @brief Modificador de id.
     * @param i Nuevo id.
     */
-    void setId(const string& i);
-    
-    String limpiarEspacios(const string& cadena);
+    void setId(const std::string& i);
+
+
+    static std::vector<std::string> extraerPalabras(const string& cadena);
 
     public:
 
@@ -83,6 +82,10 @@ class Estudiante{
     void setApellidos(const string& ap);
 
     bool operator < (const Estudiante &otro) const;
+
+    friend istream& operator>>(istream &is, Estudiante &es);
+
+    friend ostream& operator<<(ostream &os, const Estudiante &es);
 
 }
 
