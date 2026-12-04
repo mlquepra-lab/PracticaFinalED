@@ -14,9 +14,7 @@ class Estudiante{
     private:
         std::string id;
         std::string nombre;
-        std::string apellido1;
-        std::string apellido2;
-    
+        std::string apellidos;
 
     /**
     * @brief Modificador de id.

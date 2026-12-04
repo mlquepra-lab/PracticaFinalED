@@ -4,10 +4,8 @@
 
 using namespace std;
 
-Estudiante::Estudiante(string& i, string& nom, string& ape){
-    setId(dni);
-    setNombre(nombre);
-    setApellidos(apellidos);
+Estudiante::Estudiante(std::istream &is){
+    is >> *this;
 }
 
 String Estudiante::getId() const{
@@ -58,22 +56,20 @@ void Estudiante::setApellidos(const string& ap){
     if (!ap.empty())
         this->apellidos = ap;
     else
-        apellidos = "Doe";
+        apellidos = "Doe -";
 }
 
-// ! REVISAR IMPLEMENTACIÓN
+// * No diferencia entre mayúsculas y minúsculas.
 bool operator < (const Estudiante &otro) const
 {
-    // * Doy por hecho cadenas limpias
-    bool menor = false;
-    if (!menor && nombre < otro.nombre)
-        menor = true;
-    else if (!menor && apellido1 < otro.apellido1 && !menor)
-        menor = true;
-    else if (!menor && apellido2 < otro.apellido2 && !menor)
-        menor = true;
-    else if (!menor && id < otro.id && !menor)
-        menor = true;
+    bool menor = true;
+
+    if(apellidos != otro.apellidos)
+        menor =  (apellidos < otro.apellidos);
+    else if(nombre != otro.nombre)
+        menor = (nombre < otro.nombre);
+    else 
+        menor = (id < otro.id);
 
     return menor;
 }
@@ -109,26 +105,43 @@ std::vector<string> Estudiante::extraerPalabras(const string& cadena)
 // * Implementar << y >> 
 istream& operator>>(istream &is, Estudiante &es){
     string linea;
-    int palabras_necesarias=4;
+    int i=0;
+    const int PALABRAS_MINIMAS=3;
+    bool coma=false;
+
     getline(is >> ws, linea);
     vector<string> palabras = es.extraerPalabras(linea);
 
     //Retornamos flujo si el número de palabras no es suficiente
-    if(palabras.size()<4)
+    if(palabras.size()<PALABRAS_MINIMAS)
         return is;
     
-    es.apellido1=palabras[0];
-    es.apellido2=palabras[1];
-    
-    es.nombre="";
-    for(int i=2;i<palabras.size()-1;i++){
-        if (i>2)
-            es.nombre+=" "; 
-        es.nombre+=palabras[i];
-        
+    es.apellidos="";
+    while (i < palabras.size() && !coma){
+        if(palabras[i].back() == ','){
+            palabras[i].pop_back();
+            coma=true;
+        }
+        if(!palabras[i].empty()) {
+            es.apellidos+=palabras[i];
+            es.apellidos+=" ";
+        }
+
+        i++;
     }
 
-    es.id=palabras[palabras.size()-1];
+    es.apellidos.pop_back();
+    
+    es.nombre="";
+    while(i<palabras.size()-1){
+        es.nombre+=palabras[i];
+        es.nombre+=" ";
+        i++;
+    }
+
+    es.nombre.pop_back();
+
+    es.id=palabras[i];
     
     return is;
 
@@ -136,12 +149,14 @@ istream& operator>>(istream &is, Estudiante &es){
 
 
 ostream& operator<<(ostream &os, const Estudiante &es){
-    Dictionary::const_iterator it;
 
-    for(it = dic.begin(); it != dic.end(); it++){
-        os << *it;
-        os << "\n";
-    }
+    os << es.apellido1;
+    os << " ";
+    os << es.apellido2;
+    os << " ";
+    os << es.nombre;
+    os << " ";
+    os << es.id;
 
     return os;
 }
