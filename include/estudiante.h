@@ -8,42 +8,68 @@
 
 #include <iostream>
 #include <string>
-#include <set>
-#include <utility>
-
-using namespace std;
+#include <vector>
 
 class Estudiante{
     private:
-        pair<unsigned,char> dni;
-        string nombre;
-        string apellidos;
+        std::string id;
+        std::string nombre;
+        std::string apellidos;
+
+
+
+    static std::vector<std::string> extraerPalabras(const std::string& cadena);
+
+    void procesarPalabra(std::string& palabra);
+
+    std::string transformarPalabras(std::vector<std::string> &palabras);
     
     public:
 
     /** 
-    * @brief  Constructor con parametros de estudiante
-    * @param dni DNI del estudiante (unicidad controlarlada en SistemaMatriculas)
-    * @param nombre Nombre del estudiante.
-    * @param apellidos Apellidos del estudiante.
+    * @brief  Constructor con parametros de estudiante.
+    * @param i Código identificador único del estudiante.
+    * @param nom Nombre del estudiante.
+    * @param ape Apellidos del estudiante.
     */
-    Estudiante(string& dni, string& nombre, string& apellidos);
+    Estudiante(std::istream &is);
 
     /**
-    * 
+    * @brief Consultor de id.
+    * @return Valor de id.
     */
-    int getDni() const;
+    std::string getId() const;
 
-    string getNombre() const;
+    /**
+    * @brief Consultor de nombre.
+    * @return Cadena de nombre.
+    */
+    std::string getNombre() const;
 
-    string getApellidos() const;
+    /**
+    * @brief Consultor de apellidos.
+    * @return Cadena de apellidos.
+    */
+    std::string getApellidos() const;
 
-    string getNomCompleto() const;
+    /**
+    * @brief Consultor de nombre y apellidos.
+    * @return Cadena con el nombre y los apellidos.
+    */
+    std::string getNomCompleto() const;
+    
+    void setId(const std::string &i);
 
-    void setDni(string& dni);
-    void setNombre(const string& nombre);
-    void setApellidos(const string& apellidos);
+    void setNombre(const std::string& nom);
 
-}
+    void setApellidos(const std::string& ap);
+
+    bool operator < (const Estudiante &otro) const;
+
+    friend std::istream& operator>>(std::istream &is, Estudiante &es);
+
+    friend std::ostream& operator<<(std::ostream &os, const Estudiante &es);
+
+};
 
 #endif
