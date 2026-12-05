@@ -25,12 +25,17 @@ class Estudiante{
     string transformarPalabras(vector<string> &palabras);
     
     public:
-
     /** 
     * @brief  Constructor con parametros de estudiante.
-    * @param i Código identificador único del estudiante.
-    * @param nom Nombre del estudiante.
-    * @param ape Apellidos del estudiante.
+    * @param dni Código identificador único del estudiante.
+    * @param nombre Nombre del estudiante.
+    * @param apellidos Apellidos del estudiante.
+    */
+    Estudiante(const string& dni, const string& nombre, const string& apellidos);
+
+    /**
+    * @brief Constructor leyendo desde un flujo de entrada.
+    * @param is Flujo de entrada.
     */
     Estudiante(istream &is);
 

@@ -17,7 +17,6 @@ class SistemaMatriculas{
     
     public:
 
-     // Posible cambio a nombre como un pair<string,string>
         void darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos);
         
         void darBajaEstudiante(const string& dni);

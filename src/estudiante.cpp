@@ -6,6 +6,12 @@
 
 using namespace std;
 
+Estudiante::Estudiante(const string& dni, const string& nombre, const string& apellidos) {
+    setId(dni);
+    setNombre(nombre);
+    setApellidos(apellidos);
+}
+
 Estudiante::Estudiante(istream &is){
     is >> *this;
 }
@@ -27,24 +33,28 @@ string Estudiante::getNomCompleto() const{
 }
 
 // ? VERIFICAR FUNCIONAMIENTO RESPECTO A LA IMPLEMENTACIÓN
-void Estudiante::setId(const string &i) {
+void Estudiante::setId(const string& i) {
+    if (i.length() == 9) {
+        bool valido = true;
 
-    id = "12345678Z";
-    // Comprobar que no se pase un valor vacio o un dni no util
-    if (!i.empty() && i.length() == 9) {
+        for (int j = 0; j < 8; j++) {
+            if (!isdigit(i[j])) {
+                valido = false;
+            }
+        }
 
-        int num = stoi(i.substr(0, 8));
-        string letra = i.substr(8, 1);
+        if (valido) {
+            int num = stoi(i.substr(0, 8));
+            string letra = i.substr(8, 1);
 
-        letra[0] = toupper(letra[0]);
+            letra[0] = toupper(letra[0]);
 
-        string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+            string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
 
-
-        // Comparar la letra obtenida con la correspondiente del dni
-        if (letra == letras.substr(num % 23, 1)) {
-            id = i;
-            id[8] = letra[0];
+            if (letra == letras.substr(num % 23, 1)) {
+                id = i;
+                id[8] = letra[0];
+            }
         }
     }
 }

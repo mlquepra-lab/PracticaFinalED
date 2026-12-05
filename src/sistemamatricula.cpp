@@ -8,8 +8,7 @@ using namespace std;
 // ? No se si void y devolver un comentario es mejor que hacerlo booleano y devolver
 // ? true si se ha hecho con exito y false en caso contrario
 
-bool SistemaMatriculas::darAltaEstudiante(string& dni, string& nombre, string& apellidos){
-    
+bool SistemaMatriculas::darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos)    
     bool result = false;
 
     if (estudiantes.find(dni) == estudiantes.end()) {
@@ -25,7 +24,7 @@ bool SistemaMatriculas::darAltaEstudiante(string& dni, string& nombre, string& a
     return result;
 }
 
-bool SistemaMatriculas::darBajaEstudiante(string& dni){
+bool SistemaMatriculas::darBajaEstudiante(const string& dni){
 
     bool result = false;
 
@@ -46,7 +45,7 @@ bool SistemaMatriculas::crearAsignatura(const string& asig){
 
     bool result = false;
 
-    if(asinaturas.find(asig) == asinaturas.end()){
+    if(asignaturas.find(asig) == asignaturas.end()){
         asignaturas.insert(asig);
         result = true;
     }
@@ -58,10 +57,10 @@ bool SistemaMatriculas::eliminarAsignatura(const string& asig){
 
     bool result = false;
 
-    if(asinaturas.find(asig) != asinaturas.end()){
+    if(asignaturas.find(asig) != asignaturas.end()){
         // Eliminar al estudiante del sistema
         matriculas.erase(asig);
-        asinaturas.erase(asig);
+        asignaturas.erase(asig);
         result = true;
     }
 
@@ -98,8 +97,11 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
 
         if(it != matriculas.end()){
 
-            it->second.erase(dni);
-            result = true;
+            int correcto = it->second.erase(dni)
+
+            if (correcto == 1) {
+                result = true;
+            }
 
         } 
     }
@@ -115,7 +117,7 @@ void SistemaMatriculas::listarEstudiantes() const{
 
 void SistemaMatriculas::listarAsignaturas() const{
     for(auto it = asignaturas.begin(); it != asignaturas.end(); it++){
-        cout << it << endl;
+        cout << *it << endl;
     }
 }
 
