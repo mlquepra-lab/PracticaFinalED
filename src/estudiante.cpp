@@ -11,9 +11,9 @@ Estudiante::Estudiante(istream &is){
 }
 
 Estudiante::Estudiante(string i, string nom, string ap){
-    id = setId(i);
-    nombre = setNombre(nom);
-    apellidos = setApellidos(ap);
+    setId(i);
+    setNombre(nom);
+    setApellidos(ap);
 }
 
 string Estudiante::getId() const{
@@ -30,29 +30,6 @@ string Estudiante::getApellidos() const{
 
 string Estudiante::getNomCompleto() const{
     return nombre + " " + apellidos;
-}
-
-// ? VERIFICAR FUNCIONAMIENTO RESPECTO A LA IMPLEMENTACIÓN
-void Estudiante::setId(const string &i) {
-
-    id = "12345678Z";
-    // Comprobar que no se pase un valor vacio o un dni no util
-    if (!i.empty() && i.length() == 9) {
-
-        int num = stoi(i.substr(0, 8));
-        string letra = i.substr(8, 1);
-
-        letra[0] = toupper(letra[0]);
-
-        string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
-
-
-        // Comparar la letra obtenida con la correspondiente del dni
-        if (letra == letras.substr(num % 23, 1)) {
-            id = i;
-            id[8] = letra[0];
-        }
-    }
 }
 
 // ? VERIFICAR FUNCIONAMIENTO RESPECTO A LA IMPLEMENTACIÓN

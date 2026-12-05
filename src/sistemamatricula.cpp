@@ -1,7 +1,7 @@
 #include "sistemamatricula.h"
 #include <utility>
 #include <string>
-
+#include <iostream>
 
 using namespace std;
 
@@ -46,7 +46,7 @@ bool SistemaMatriculas::crearAsignatura(const string& asig){
 
     bool result = false;
 
-    if(asignaturas.find(asig) == asinaturas.end()){
+    if(asignaturas.find(asig) == asignaturas.end()){
         // ? Depende de implementación de asignatura
         asignaturas.insert(asig);
         result = true;
