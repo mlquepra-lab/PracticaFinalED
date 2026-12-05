@@ -76,11 +76,10 @@ class SistemaMatriculas{
 
 
         // ? REVISAR
-        void listarEstudiantes() const;
+        std::string listarEstudiantes() const;
 
-        void listarAsignaturas() const;
+        std::string listarAsignaturas() const;
 
-        void listarAsigEstudiante(const string& dni) const;
 
         // ! Explicar porque hemos usado esas estructuras
         // ! Hay que hacer otras clases para facilitar su uso

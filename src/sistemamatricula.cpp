@@ -118,31 +118,57 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
 
 
 // * REVISAR TODOS ESTOS MÉTODOS
-void SistemaMatriculas::listarEstudiantes() const{
+string SistemaMatriculas::listarEstudiantes() const{
+    ostringstream oss;
     for(auto it = estudiantes.begin(); it != estudiantes.end(); it++){
-        cout << it->second << endl;
+        oss << it->second;
+        oss << '\n';
     }
+
+    return oss.str();
 }
 
-void SistemaMatriculas::listarAsignaturas() const{
+string SistemaMatriculas::listarAsignaturas() const{
+    ostringstream oss;
     for(auto it = asignaturas.begin(); it != asignaturas.end(); it++){
-        cout << it << endl;
+        oss << *it;
+        oss << '\n';
     }
-}
 
-void SistemaMatriculas::listarAsigEstudiante(const string& dni) const{
-    cout << "El alumno con el dni: " << dni << endl;
-
-    for(auto it = matriculas.begin(); it != matriculas.end(); it++){
-        if(it->second.find(dni) != it->second.end()){
-            cout << it->first << endl;
-        }
-    }
+    return oss.str();
 }
 
 // * Implementar << y >> 
 // * FORMATO ¿? 
 istream& operator>>(istream &is, SistemaMatriculas &es){
 
+
+    for(int i=0;i<asignaturas.size();i++) {
+        //! IMPLEMENTACIÓN  << DE ASIGNATURA PORFA
+    }
+
+
+
+
 }
 
+
+
+
+/*
+    FORMATO PARA EL OPERADOR << y >>  
+
+    Asignatura n_estudiantes
+        estudiante 1 (Formato << estudiante normal)
+        estudiante 2
+        estudiante 3
+
+    Asignatura2 n_estudiantes
+        estudiante 1
+        estudiante 2
+        estudiante 3
+
+
+    Y así (Se puede hacer sin lo del número y tal?) -> Usar tabuladores
+
+*/
