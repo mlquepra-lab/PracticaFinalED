@@ -8,7 +8,7 @@
 
 #include <iostream>
 #include <string>
-#include <set>
+#include <vector>
 
 class Estudiante{
     private:
@@ -16,15 +16,14 @@ class Estudiante{
         std::string nombre;
         std::string apellidos;
 
-    /**
-    * @brief Modificador de id.
-    * @param i Nuevo id.
-    */
-    void setId(const std::string& i);
 
 
-    static std::vector<std::string> extraerPalabras(const string& cadena);
+    static std::vector<std::string> extraerPalabras(const std::string& cadena);
 
+    void procesarPalabra(std::string& palabra);
+
+    std::string transformarPalabras(std::vector<std::string> &palabras);
+    
     public:
 
     /** 
@@ -33,58 +32,44 @@ class Estudiante{
     * @param nom Nombre del estudiante.
     * @param ape Apellidos del estudiante.
     */
-    Estudiante(string& i, string& nom, string& ape1, string& ape2);
+    Estudiante(std::istream &is);
 
     /**
     * @brief Consultor de id.
     * @return Valor de id.
     */
-    int getId() const;
+    std::string getId() const;
 
     /**
     * @brief Consultor de nombre.
     * @return Cadena de nombre.
     */
-    string getNombre() const;
+    std::string getNombre() const;
 
     /**
-    * @brief Consultor de apellido1.
-    * @return Cadena de apellido1.
+    * @brief Consultor de apellidos.
+    * @return Cadena de apellidos.
     */
-    string getApellido1() const;
-
-    /**
-    * @brief Consultor de apellido2.
-    * @return Cadena de apellido2.
-    */
-    string getApellido2() const;
+    std::string getApellidos() const;
 
     /**
     * @brief Consultor de nombre y apellidos.
     * @return Cadena con el nombre y los apellidos.
     */
-    string getNomCompleto() const;
+    std::string getNomCompleto() const;
+    
+    void setId(const std::string &i);
 
+    void setNombre(const std::string& nom);
 
-    // ! SI MODIFICO ALGO ROMPO ORDEN
-    /**
-    * @brief Modificador de nombre.
-    * @param nombre Nuevo nombre.
-    */
-    void setNombre(const string& nom);
-
-    /**
-    * @brief Modificador de apellidos.
-    * @param ap Nuevos apellidos.
-    */
-    void setApellidos(const string& ap);
+    void setApellidos(const std::string& ap);
 
     bool operator < (const Estudiante &otro) const;
 
-    friend istream& operator>>(istream &is, Estudiante &es);
+    friend std::istream& operator>>(std::istream &is, Estudiante &es);
 
-    friend ostream& operator<<(ostream &os, const Estudiante &es);
+    friend std::ostream& operator<<(std::ostream &os, const Estudiante &es);
 
-}
+};
 
 #endif

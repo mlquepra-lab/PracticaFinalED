@@ -1,5 +1,7 @@
 #include <string>
 #include <cctype>
+#include <vector>
+#include <iostream>
 #include "estudiante.h"
 
 using namespace std;
@@ -8,7 +10,7 @@ Estudiante::Estudiante(std::istream &is){
     is >> *this;
 }
 
-String Estudiante::getId() const{
+string Estudiante::getId() const{
     return id;
 }
 
@@ -24,43 +26,61 @@ string Estudiante::getNomCompleto() const{
     return nombre + " " + apellidos;
 }
 
+// ? VERIFICAR FUNCIONAMIENTO RESPECTO A LA IMPLEMENTACIÓN
+void Estudiante::setId(const string &i) {
 
-// ! MODIFICAR 
-void Estudiante::setId(string &i) {
-
+    id = "12345678Z";
     // Comprobar que no se pase un valor vacio o un dni no util
     if (!i.empty() && i.length() == 9) {
 
-        int num = stoi(dni.substr(0, 8));
-        string letra = dni.substr(8, 1);
+        int num = stoi(i.substr(0, 8));
+        string letra = i.substr(8, 1);
 
         letra[0] = toupper(letra[0]);
 
         string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
 
+
+        // ! Que cojones
         if (letra == letras.substr(num % 23, 1)) {
-            this->dni = dni;
-            this->dni[8] = letra[0];
+            id = i;
+            id[8] = letra[0];
         }
     }
 }
 
 void Estudiante::setNombre(const string& nom){
-    if (!nom.empty())
-        nombre = nom;
+
+    nombre = "";
+
+    if (!nom.empty()){
+        std::vector<std::string> palabras = extraerPalabras(nom);
+        nombre = transformarPalabras(palabras);
+        if(nombre == "")
+            nombre = "John";
+    }
     else
         nombre = "John";
 }
 
 void Estudiante::setApellidos(const string& ap){
-    if (!ap.empty())
-        this->apellidos = ap;
+    if (!ap.empty()){
+        std::vector<std::string> palabras = extraerPalabras(ap);
+        apellidos = transformarPalabras(palabras);
+        if(apellidos == "" || apellidos == "-")
+            apellidos = "Doe -";
+        else if(palabras.size() == 1)
+            apellidos += " -";
+    }
     else
         apellidos = "Doe -";
 }
 
+
+// ! Bug, Puede haber 2 con misma id
+// * Solucion, Usar 2 set en la clase gestora.
 // * No diferencia entre mayúsculas y minúsculas.
-bool operator < (const Estudiante &otro) const
+bool Estudiante::operator < (const Estudiante &otro) const
 {
     bool menor = true;
 
@@ -102,9 +122,38 @@ std::vector<string> Estudiante::extraerPalabras(const string& cadena)
 
 }
 
+// * No funciona con tildes y ñs
+void Estudiante::procesarPalabra(string& palabra)
+{
+    if (!palabra.empty()){
+        if(palabra[0]>='a' && palabra[0]<='z')
+            palabra[0] -= 32;
+        for(int i=1;i<palabra.size();i++){
+            if(palabra[i]>='A' && palabra[i]<='Z')
+                palabra[i] += 32;
+        }       
+    }
+
+}
+
+string Estudiante::transformarPalabras(vector<string> &palabras)
+{
+    string cadena="";
+    for(int i=0;i<palabras.size();i++){
+        procesarPalabra(palabras[i]);
+        cadena += palabras[i];
+        cadena += " ";
+    }
+    if(!cadena.empty())
+        cadena.pop_back();
+
+    return cadena;
+}
+
 // * Implementar << y >> 
 istream& operator>>(istream &is, Estudiante &es){
     string linea;
+    string aux;
     int i=0;
     const int PALABRAS_MINIMAS=3;
     bool coma=false;
@@ -113,35 +162,43 @@ istream& operator>>(istream &is, Estudiante &es){
     vector<string> palabras = es.extraerPalabras(linea);
 
     //Retornamos flujo si el número de palabras no es suficiente
-    if(palabras.size()<PALABRAS_MINIMAS)
+    if(palabras.size()<PALABRAS_MINIMAS){
+        es.setApellidos("");
+        es.setNombre("");
+        es.setId("");
         return is;
+    }
+        
     
-    es.apellidos="";
+    aux="";
     while (i < palabras.size() && !coma){
         if(palabras[i].back() == ','){
             palabras[i].pop_back();
             coma=true;
         }
         if(!palabras[i].empty()) {
-            es.apellidos+=palabras[i];
-            es.apellidos+=" ";
+            aux+=palabras[i];
+            aux+=" ";
         }
 
         i++;
     }
+    if(!aux.empty())
+        aux.pop_back();
 
-    es.apellidos.pop_back();
+    es.setApellidos(aux);
     
-    es.nombre="";
+    aux="";
     while(i<palabras.size()-1){
-        es.nombre+=palabras[i];
-        es.nombre+=" ";
+        aux+=palabras[i];
+        aux+=" ";
         i++;
     }
+    if(!aux.empty())
+        aux.pop_back();
+    es.setNombre(aux);
 
-    es.nombre.pop_back();
-
-    es.id=palabras[i];
+    es.setId(palabras[i]);
     
     return is;
 
@@ -150,9 +207,8 @@ istream& operator>>(istream &is, Estudiante &es){
 
 ostream& operator<<(ostream &os, const Estudiante &es){
 
-    os << es.apellido1;
-    os << " ";
-    os << es.apellido2;
+    os << es.apellidos;
+    os << ",";
     os << " ";
     os << es.nombre;
     os << " ";
