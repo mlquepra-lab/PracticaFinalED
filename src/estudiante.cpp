@@ -10,6 +10,12 @@ Estudiante::Estudiante(istream &is){
     is >> *this;
 }
 
+Estudiante::Estudiante(string i, string nom, string ap){
+    id = setId(i);
+    nombre = setNombre(nom);
+    apellidos = setApellidos(ap);
+}
+
 string Estudiante::getId() const{
     return id;
 }
@@ -45,6 +51,33 @@ void Estudiante::setId(const string &i) {
         if (letra == letras.substr(num % 23, 1)) {
             id = i;
             id[8] = letra[0];
+        }
+    }
+}
+
+// ? VERIFICAR FUNCIONAMIENTO RESPECTO A LA IMPLEMENTACIÓN
+void Estudiante::setId(const string& i) {
+    if (i.length() == 9) {
+        bool valido = true;
+
+        for (int j = 0; j < 8; j++) {
+            if (!isdigit(i[j])) {
+                valido = false;
+            }
+        }
+
+        if (valido) {
+            int num = stoi(i.substr(0, 8));
+            string letra = i.substr(8, 1);
+
+            letra[0] = toupper(letra[0]);
+
+            string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
+
+            if (letra == letras.substr(num % 23, 1)) {
+                id = i;
+                id[8] = letra[0];
+            }
         }
     }
 }

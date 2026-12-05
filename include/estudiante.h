@@ -32,6 +32,8 @@ class Estudiante{
     * @param nom Nombre del estudiante.
     * @param ape Apellidos del estudiante.
     */
+    Estudiante::Estudiante(std::string i, std::string nom, std::string ap);
+
     Estudiante(istream &is);
 
     /**

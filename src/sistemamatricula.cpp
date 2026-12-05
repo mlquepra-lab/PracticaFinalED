@@ -5,17 +5,17 @@
 
 using namespace std;
 
-// ? No se si void y devolver un comentario es mejor que hacerlo booleano y devolver
-// ? true si se ha hecho con exito y false en caso contrario
 
-bool SistemaMatriculas::darAltaEstudiante(string& dni, string& nombre, string& apellidos){
+// ! dni tiene que seguir el formato, sino puede ser dni != id.
+bool SistemaMatriculas::darAltaEstudiante(string dni, const string& nombre, const string& apellidos){
     
     bool result = false;
+    Estudiante nuevo(dni, nombre, apellidos);
+    // Pongo dni = id para que lo formate y sean equivalentes
+    dni = nuevo.getId();
 
-    if (estudiantes.find(dni) == estudiantes.end()) {
-        Estudiante nuevo(dni, nombre, apellidos);
-
-        auto estudiante = make_pair(dni, nuevo);
+    if (!dni.empty() && estudiantes.find(dni) == estudiantes.end()) {
+        pair<string,Estudiante> estudiante = make_pair(dni, nuevo);
 
         estudiantes.insert(estudiante);
 
@@ -25,7 +25,7 @@ bool SistemaMatriculas::darAltaEstudiante(string& dni, string& nombre, string& a
     return result;
 }
 
-bool SistemaMatriculas::darBajaEstudiante(string& dni){
+bool SistemaMatriculas::darBajaEstudiante(const string& dni){
 
     bool result = false;
 
@@ -46,7 +46,8 @@ bool SistemaMatriculas::crearAsignatura(const string& asig){
 
     bool result = false;
 
-    if(asinaturas.find(asig) == asinaturas.end()){
+    if(asignaturas.find(asig) == asinaturas.end()){
+        // ? Depende de implementación de asignatura
         asignaturas.insert(asig);
         result = true;
     }
@@ -58,10 +59,10 @@ bool SistemaMatriculas::eliminarAsignatura(const string& asig){
 
     bool result = false;
 
-    if(asinaturas.find(asig) != asinaturas.end()){
+    if(asignaturas.find(asig) != asignaturas.end()){
         // Eliminar al estudiante del sistema
         matriculas.erase(asig);
-        asinaturas.erase(asig);
+        asignaturas.erase(asig);
         result = true;
     }
 
@@ -71,11 +72,19 @@ bool SistemaMatriculas::eliminarAsignatura(const string& asig){
 bool SistemaMatriculas::matricularEstudiante(const string& asig, const string& dni){
     
     bool result = false;
-
+    bool no_introducida = false;
+    // Si esta dado de alta
     if((estudiantes.find(dni) != estudiantes.end())){
         
-        auto it = matriculas.find(asig);
+        // Busca la asignatura, si existe y no esta en matriculas la introduce
+        if(matriculas.find(asig) == matriculas.end() && asignaturas.find(asig) != matriculas.end())
+            matriculas.insert(make_pair(asig,set<string>()));
 
+        // Asigna un iterador a la asignatura 
+        map<string, set<string>>::iterator it = matriculas.find(asig);
+
+
+        // Si la asignatura está le añade el estudiante
         if(it != matriculas.end()){
 
             if (it->second.find(dni) == it->second.end()) {
@@ -94,19 +103,21 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
 
     if((estudiantes.find(dni) != estudiantes.end())){
 
-        auto it = matriculas.find(asig);
+        map<string, set<string>>::iterator  it = matriculas.find(asig);
 
         if(it != matriculas.end()){
-
-            it->second.erase(dni);
-            result = true;
-
+            if(it->second.find(dni) != it->second.end()){
+                it->second.erase(dni);
+                result = true;
+            }
         } 
     }
 
     return result;
 }
 
+
+// * REVISAR TODOS ESTOS MÉTODOS
 void SistemaMatriculas::listarEstudiantes() const{
     for(auto it = estudiantes.begin(); it != estudiantes.end(); it++){
         cout << it->second << endl;
@@ -128,3 +139,10 @@ void SistemaMatriculas::listarAsigEstudiante(const string& dni) const{
         }
     }
 }
+
+// * Implementar << y >> 
+// * FORMATO ¿? 
+istream& operator>>(istream &is, SistemaMatriculas &es){
+
+}
+
