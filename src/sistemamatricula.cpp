@@ -5,50 +5,73 @@
 
 using namespace std;
 
-void SistemaMatriculas::darAltaEstudiante(pair<unsigned,char> dni, string& nombre, string& apellidos){
+// ? No se si void y devolver un comentario es mejor que hacerlo booleano y devolver
+// ? true si se ha hecho con exito y false en caso contrario
+
+bool SistemaMatriculas::darAltaEstudiante(string& dni, string& nombre, string& apellidos){
     
+    bool result = false;
+
     if (estudiantes.find(dni) == estudiantes.end()) {
         Estudiante nuevo(dni, nombre, apellidos);
 
         auto estudiante = make_pair(dni, nuevo);
 
         estudiantes.insert(estudiante);
-    } else{
-        cout << "Ya existe ese estudiante." << endl;
-    }
+
+        result = true;
+    } 
+
+    return result;
 }
 
-void SistemaMatriculas::darBajaEstudiante(pair<unsigned,char> dni){
+bool SistemaMatriculas::darBajaEstudiante(string& dni){
+
+    bool result = false;
+
     if(estudiantes.find(dni) != estudiantes.end()){
         // Eliminar al estudiante del sistema
         for(auto it = matriculas.begin(); it != matriculas.end(); it++){
             it->second.erase(dni);
         }
         estudiantes.erase(dni);
-    }else{
-        cout << "No se ha encontrado al estudiante." << endl;
+
+        result = true;
     }
+
+    return result;
 }
 
-void SistemaMatriculas::crearAsignatura(const string& asig){
+bool SistemaMatriculas::crearAsignatura(const string& asig){
+
+    bool result = false;
+
     if(asinaturas.find(asig) == asinaturas.end()){
         asignaturas.insert(asig);
-    }else{
-        cout << "Ya existe esa asignatura." << endl;
+        result = true;
     }
+
+    return result;
 }
 
-void SistemaMatriculas::eliminarAsignatura(const string& asig){
+bool SistemaMatriculas::eliminarAsignatura(const string& asig){
+
+    bool result = false;
+
     if(asinaturas.find(asig) != asinaturas.end()){
         // Eliminar al estudiante del sistema
         matriculas.erase(asig);
         asinaturas.erase(asig);
-    }else{
-        cout << "No se ha encontrado la asignatura." << endl;
+        result = true;
     }
+
+    return result;
 }
 
-void SistemaMatriculas::matricularEstudiante(const string& asig, const pair<unsigned,char>& dni){
+bool SistemaMatriculas::matricularEstudiante(const string& asig, const string& dni){
+    
+    bool result = false;
+
     if((estudiantes.find(dni) != estudiantes.end())){
         
         auto it = matriculas.find(asig);
@@ -57,21 +80,18 @@ void SistemaMatriculas::matricularEstudiante(const string& asig, const pair<unsi
 
             if (it->second.find(dni) == it->second.end()) {
                 it->second.insert(dni);
-
-            } else{
-                cout << "El estudiante ya esta matriculado." << endl;
-            }
-
-        } else{
-            cout << "No existe la asignatura" << endl;
-        }
-
-    } else{
-        cout << "No existe el estudiante" << endl;
+                result = true;
+            } 
+        } 
     }
+
+    return result;
 }
 
-void SistemaMatriculas::desmatricularEstudiante(const string& asig, const pair<unsigned,char>& dni){
+bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string& dni){
+    
+    bool result = false;
+
     if((estudiantes.find(dni) != estudiantes.end())){
 
         auto it = matriculas.find(asig);
@@ -79,12 +99,32 @@ void SistemaMatriculas::desmatricularEstudiante(const string& asig, const pair<u
         if(it != matriculas.end()){
 
             it->second.erase(dni);
+            result = true;
 
-        } else{
-            cout << "No existe la asignatura" << endl;
+        } 
+    }
+
+    return result;
+}
+
+void SistemaMatriculas::listarEstudiantes() const{
+    for(auto it = estudiantes.begin(); it != estudiantes.end(); it++){
+        cout << it->second << endl;
+    }
+}
+
+void SistemaMatriculas::listarAsignaturas() const{
+    for(auto it = asignaturas.begin(); it != asignaturas.end(); it++){
+        cout << it << endl;
+    }
+}
+
+void SistemaMatriculas::listarAsigEstudiante(const string& dni) const{
+    cout << "El alumno con el dni: " << dni << endl;
+
+    for(auto it = matriculas.begin(); it != matriculas.end(); it++){
+        if(it->second.find(dni) != it->second.end()){
+            cout << it->first << endl;
         }
-
-    } else{
-        cout << "No existe el estudiante" << endl;
     }
 }

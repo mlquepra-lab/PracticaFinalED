@@ -6,7 +6,7 @@
 
 using namespace std;
 
-Estudiante::Estudiante(std::istream &is){
+Estudiante::Estudiante(istream &is){
     is >> *this;
 }
 
@@ -41,7 +41,7 @@ void Estudiante::setId(const string &i) {
         string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
 
 
-        // ! Que cojones
+        // Comparar la letra obtenida con la correspondiente del dni
         if (letra == letras.substr(num % 23, 1)) {
             id = i;
             id[8] = letra[0];
@@ -54,7 +54,7 @@ void Estudiante::setNombre(const string& nom){
     nombre = "";
 
     if (!nom.empty()){
-        std::vector<std::string> palabras = extraerPalabras(nom);
+        vector<string> palabras = extraerPalabras(nom);
         nombre = transformarPalabras(palabras);
         if(nombre == "")
             nombre = "John";
@@ -65,7 +65,7 @@ void Estudiante::setNombre(const string& nom){
 
 void Estudiante::setApellidos(const string& ap){
     if (!ap.empty()){
-        std::vector<std::string> palabras = extraerPalabras(ap);
+        vector<string> palabras = extraerPalabras(ap);
         apellidos = transformarPalabras(palabras);
         if(apellidos == "" || apellidos == "-")
             apellidos = "Doe -";
@@ -94,7 +94,7 @@ bool Estudiante::operator < (const Estudiante &otro) const
     return menor;
 }
 
-std::vector<string> Estudiante::extraerPalabras(const string& cadena)
+vector<string> Estudiante::extraerPalabras(const string& cadena)
 {
     vector<string> palabras;
     string palabra = "";

@@ -10,19 +10,19 @@
 #include <string>
 #include <vector>
 
+using namespace std;
+
 class Estudiante{
     private:
-        std::string id;
-        std::string nombre;
-        std::string apellidos;
+        string id;
+        string nombre;
+        string apellidos;
 
+    static vector<string> extraerPalabras(const string& cadena);
 
+    void procesarPalabra(string& palabra);
 
-    static std::vector<std::string> extraerPalabras(const std::string& cadena);
-
-    void procesarPalabra(std::string& palabra);
-
-    std::string transformarPalabras(std::vector<std::string> &palabras);
+    string transformarPalabras(vector<string> &palabras);
     
     public:
 
@@ -32,43 +32,43 @@ class Estudiante{
     * @param nom Nombre del estudiante.
     * @param ape Apellidos del estudiante.
     */
-    Estudiante(std::istream &is);
+    Estudiante(istream &is);
 
     /**
     * @brief Consultor de id.
     * @return Valor de id.
     */
-    std::string getId() const;
+    string getId() const;
 
     /**
     * @brief Consultor de nombre.
     * @return Cadena de nombre.
     */
-    std::string getNombre() const;
+    string getNombre() const;
 
     /**
     * @brief Consultor de apellidos.
     * @return Cadena de apellidos.
     */
-    std::string getApellidos() const;
+    string getApellidos() const;
 
     /**
     * @brief Consultor de nombre y apellidos.
     * @return Cadena con el nombre y los apellidos.
     */
-    std::string getNomCompleto() const;
+    string getNomCompleto() const;
     
-    void setId(const std::string &i);
+    void setId(const string &i);
 
-    void setNombre(const std::string& nom);
+    void setNombre(const string& nom);
 
-    void setApellidos(const std::string& ap);
+    void setApellidos(const string& ap);
 
     bool operator < (const Estudiante &otro) const;
 
-    friend std::istream& operator>>(std::istream &is, Estudiante &es);
+    friend istream& operator>>(istream &is, Estudiante &es);
 
-    friend std::ostream& operator<<(std::ostream &os, const Estudiante &es);
+    friend ostream& operator<<(ostream &os, const Estudiante &es);
 
 };
 
