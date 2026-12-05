@@ -23,11 +23,14 @@ string HistorialMatriculas::getTipoMovimiento() const{
 }
 
 string HistorialMatriculas::getFecha() const{
-    this->fecha;
+    return this->fecha;
 }
 
 string HistorialMatriculas::mostrar() const{
-    
+    string aux = "DNI: " + dni + "\n";
+    aux += "Asignatura: " + asignatura + "\n";
+    aux += "Tipo de movimiento: " + tipoMovimiento + "\n";
+    aux += "Fecha: " + fecha + "\n";
 
-
+    return aux;
 }

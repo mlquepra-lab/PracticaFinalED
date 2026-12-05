@@ -20,6 +20,6 @@ class HistorialMatriculas{
         string getFecha() const;
 
         string mostrar() const;
-}
+};
 
 #endif

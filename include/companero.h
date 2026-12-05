@@ -17,6 +17,6 @@ class Companero{
         int getNumAsigCompartidas() const;
 
         void setNumAsigCompartidas(int cantidad);
-}
+};
 
 #endif

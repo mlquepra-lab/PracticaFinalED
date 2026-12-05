@@ -34,29 +34,35 @@ string Estudiante::getNomCompleto() const{
 
 // ? VERIFICAR FUNCIONAMIENTO RESPECTO A LA IMPLEMENTACIÓN
 void Estudiante::setId(const string& i) {
+    id = "";    // Si el DNI no es válido, el id queda vacío (no conserva el anterior)
+
     if (i.length() == 9) {
         bool valido = true;
 
-        for (int j = 0; j < 8; j++) {
-            if (!isdigit(i[j])) {
+        for (int j = 0; j < 8 && valido; j++) {
+            if (i[j] < '0' || i[j] > '9') {
                 valido = false;
             }
         }
 
         if (valido) {
             int num = stoi(i.substr(0, 8));
-            string letra = i.substr(8, 1);
+            char letra = i[8];
 
-            letra[0] = toupper(letra[0]);
+            // Si la letra está en minúscula, la pasamos a mayúscula
+            if (letra >= 'a' && letra <= 'z') {
+                letra -= 32;
+            }
 
             string letras = "TRWAGMYFPDXBNJZSQVHLCKE";
 
-            if (letra == letras.substr(num % 23, 1)) {
+            if (letra == letras[num % 23]) {
                 id = i;
-                id[8] = letra[0];
+                id[8] = letra;
             }
         }
     }
+
 }
 
 void Estudiante::setNombre(const string& nom){

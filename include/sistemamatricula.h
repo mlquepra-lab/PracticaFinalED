@@ -2,6 +2,7 @@
 #define SIS_MATRICULA
 
 #include "estudiante.h"
+#include "asignatura.h"
 #include <iostream>
 #include <set>
 #include <string>
@@ -17,17 +18,17 @@ class SistemaMatriculas{
     
     public:
 
-        void darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos);
+        bool darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos);
         
-        void darBajaEstudiante(const string& dni);
+        bool darBajaEstudiante(const string& dni);
 
-        void crearAsignatura(const string& asig);
+        bool crearAsignatura(const string& asig);
 
-        void eliminarAsignatura(const string& asig);
+        bool eliminarAsignatura(const string& asig);
 
-        void matricularEstudiante(const string& asig, const string& dni);
+        bool matricularEstudiante(const string& asig, const string& dni);
 
-        void desmatricularEstudiante(const string& asig, const string& dni);
+        bool desmatricularEstudiante(const string& asig, const string& dni);
 
         void listarEstudiantes() const;
 
@@ -69,6 +70,6 @@ class SistemaMatriculas{
         // * Cuándo se desmatriculó.
         // * Qué asignatura abandonó
 
-}
+};
 
 #endif
