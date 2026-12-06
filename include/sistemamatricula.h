@@ -1,3 +1,8 @@
+/**
+ * @file sistemamatricula.h
+ * @brief Especificación de la clase estudiante.
+*/
+
 #ifndef SIS_MATRICULA
 #define SIS_MATRICULA
 
@@ -8,7 +13,11 @@
 #include <string>
 #include <map>
 
-using namespace std;
+
+/**
+ * @class SistemaMatriculas
+ * @brief Gestiona los estudiantes, asignaturas y la relación entre ellas.
+*/
 
 class SistemaMatriculas{
     private:
@@ -18,23 +27,59 @@ class SistemaMatriculas{
     
     public:
 
+        /**
+        * @brief Introduce una estudiante al sistema.
+        * @param dni id del estudiante.
+        * @param nombre nombre del estudiante.
+        * @param apellidos apellidos del estudiante.
+        * @return Devuelve true si se ha insertado y false en caso contrario.
+        */
         bool darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos);
         
+        /**
+        * @brief Elimina un estudiante del sistema.
+        * @param dni id del estudiante.
+        * @return Devuelve true si se ha eliminado y false en caso contrario.
+        */
         bool darBajaEstudiante(const string& dni);
 
+        // ! MODIFICAR SEGÚN IMPLEMENTACIÓN DE ASIGNATURA
+        /**
+        * @brief Añade una asignatura al sistema.
+        * @param asig id de la asignatura.
+        * @return Devuelve true si se ha insertado y false en caso contrario.
+        */
         bool crearAsignatura(const string& asig);
 
+        /**
+        * @brief Añade un estudiante al sistema.
+        * @param asig id de la asignatura.
+        * @return Devuelve true si se ha eliminado y false en caso contrario.
+        */
         bool eliminarAsignatura(const string& asig);
 
+        /**
+        * @brief Añade un estudiante a una asignatura.
+        * @param asig id de la asignatura en la que se matricula.
+        * @param dni id del estudiante matriculado.
+        * @return Devuelve true si se ha insertado y false en caso contrario.
+        */
         bool matricularEstudiante(const string& asig, const string& dni);
 
-        bool desmatricularEstudiante(const string& asig, const string& dni);
+        /**
+        * @brief Elimina un estudiante a una asignatura.
+        * @param asig id de la asignatura de la cual se desmatricula.
+        * @param dni id del estudiante desmatriculado.
+        * @return Devuelve true si se ha eliminado y false en caso contrario.
+        */
+        void desmatricularEstudiante(const string& asig, const string& dni);
 
-        void listarEstudiantes() const;
 
-        void listarAsignaturas() const;
+        // ? REVISAR
+        std::string listarEstudiantes() const;
 
-        void listarAsigEstudiante(const string& dni) const;
+        std::string listarAsignaturas() const;
+
 
         // ! Explicar porque hemos usado esas estructuras
         // ! Hay que hacer otras clases para facilitar su uso

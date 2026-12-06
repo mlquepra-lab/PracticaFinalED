@@ -1,20 +1,19 @@
 #include "sistemamatricula.h"
 #include <utility>
 #include <string>
-
+#include <iostream>
 
 using namespace std;
 
-// ? No se si void y devolver un comentario es mejor que hacerlo booleano y devolver
-// ? true si se ha hecho con exito y false en caso contrario
 
 bool SistemaMatriculas::darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos)    
     bool result = false;
+    Estudiante nuevo(dni, nombre, apellidos);
+    // Pongo dni = id para que lo formate y sean equivalentes
+    dni = nuevo.getId();
 
-    if (estudiantes.find(dni) == estudiantes.end()) {
-        Estudiante nuevo(dni, nombre, apellidos);
-
-        auto estudiante = make_pair(dni, nuevo);
+    if (!dni.empty() && estudiantes.find(dni) == estudiantes.end()) {
+        pair<string,Estudiante> estudiante = make_pair(dni, nuevo);
 
         estudiantes.insert(estudiante);
 
@@ -46,6 +45,7 @@ bool SistemaMatriculas::crearAsignatura(const string& asig){
     bool result = false;
 
     if(asignaturas.find(asig) == asignaturas.end()){
+        // ? Depende de implementación de asignatura
         asignaturas.insert(asig);
         result = true;
     }
@@ -70,11 +70,19 @@ bool SistemaMatriculas::eliminarAsignatura(const string& asig){
 bool SistemaMatriculas::matricularEstudiante(const string& asig, const string& dni){
     
     bool result = false;
-
+    bool no_introducida = false;
+    // Si esta dado de alta
     if((estudiantes.find(dni) != estudiantes.end())){
         
-        auto it = matriculas.find(asig);
+        // Busca la asignatura, si existe y no esta en matriculas la introduce
+        if(matriculas.find(asig) == matriculas.end() && asignaturas.find(asig) != matriculas.end())
+            matriculas.insert(make_pair(asig,set<string>()));
 
+        // Asigna un iterador a la asignatura 
+        map<string, set<string>>::iterator it = matriculas.find(asig);
+
+
+        // Si la asignatura está le añade el estudiante
         if(it != matriculas.end()){
 
             if (it->second.find(dni) == it->second.end()) {
@@ -93,7 +101,7 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
 
     if((estudiantes.find(dni) != estudiantes.end())){
 
-        auto it = matriculas.find(asig);
+        map<string, set<string>>::iterator  it = matriculas.find(asig);
 
         if(it != matriculas.end()){
 
@@ -109,24 +117,59 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
     return result;
 }
 
-void SistemaMatriculas::listarEstudiantes() const{
+
+// * REVISAR TODOS ESTOS MÉTODOS
+string SistemaMatriculas::listarEstudiantes() const{
+    ostringstream oss;
     for(auto it = estudiantes.begin(); it != estudiantes.end(); it++){
-        cout << it->second << endl;
+        oss << it->second;
+        oss << '\n';
     }
+
+    return oss.str();
 }
 
-void SistemaMatriculas::listarAsignaturas() const{
+string SistemaMatriculas::listarAsignaturas() const{
+    ostringstream oss;
     for(auto it = asignaturas.begin(); it != asignaturas.end(); it++){
-        cout << *it << endl;
+        oss << *it;
+        oss << '\n';
     }
+
+    return oss.str();
 }
 
-void SistemaMatriculas::listarAsigEstudiante(const string& dni) const{
-    cout << "El alumno con el dni: " << dni << endl;
+// * Implementar << y >> 
+// * FORMATO ¿? 
+istream& operator>>(istream &is, SistemaMatriculas &es){
 
-    for(auto it = matriculas.begin(); it != matriculas.end(); it++){
-        if(it->second.find(dni) != it->second.end()){
-            cout << it->first << endl;
-        }
+
+    for(int i=0;i<asignaturas.size();i++) {
+        //! IMPLEMENTACIÓN  << DE ASIGNATURA PORFA
     }
+
+
+
+
 }
+
+
+
+
+/*
+    FORMATO PARA EL OPERADOR << y >>  
+
+    Asignatura n_estudiantes
+        estudiante 1 (Formato << estudiante normal)
+        estudiante 2
+        estudiante 3
+
+    Asignatura2 n_estudiantes
+        estudiante 1
+        estudiante 2
+        estudiante 3
+
+
+    Y así (Se puede hacer sin lo del número y tal?) -> Usar tabuladores
+
+*/

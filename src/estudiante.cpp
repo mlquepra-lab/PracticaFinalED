@@ -16,6 +16,12 @@ Estudiante::Estudiante(istream &is){
     is >> *this;
 }
 
+Estudiante::Estudiante(string i, string nom, string ap){
+    setId(i);
+    setNombre(nom);
+    setApellidos(ap);
+}
+
 string Estudiante::getId() const{
     return id;
 }
