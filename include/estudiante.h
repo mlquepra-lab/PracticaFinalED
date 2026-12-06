@@ -49,18 +49,17 @@ class Estudiante{
     std::string transformarPalabras(std::vector<std::string> &palabras);
     
     public:
-
     /** 
     * @brief  Constructor con parametros de estudiante.
-    * @param i Código identificador único del estudiante.
-    * @param nom Nombre del estudiante.
-    * @param ap Apellidos del estudiante.
+    * @param dni Código identificador único del estudiante.
+    * @param nombre Nombre del estudiante.
+    * @param apellidos Apellidos del estudiante.
     */
-    Estudiante(std::string i, std::string nom, std::string ap);
+    Estudiante(const string& dni, const string& nombre, const string& apellidos);
 
-    /** 
-    * @brief  Constructor con flujo de entrada.
-    * @param is flujo de entrada.
+    /**
+    * @brief Constructor leyendo desde un flujo de entrada.
+    * @param is Flujo de entrada.
     */
     Estudiante(std::istream &is);
 

@@ -6,9 +6,7 @@
 using namespace std;
 
 
-// ! dni tiene que seguir el formato, sino puede ser dni != id.
-bool SistemaMatriculas::darAltaEstudiante(string dni, const string& nombre, const string& apellidos){
-    
+bool SistemaMatriculas::darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos)    
     bool result = false;
     Estudiante nuevo(dni, nombre, apellidos);
     // Pongo dni = id para que lo formate y sean equivalentes
@@ -106,10 +104,13 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
         map<string, set<string>>::iterator  it = matriculas.find(asig);
 
         if(it != matriculas.end()){
-            if(it->second.find(dni) != it->second.end()){
-                it->second.erase(dni);
+
+            int correcto = it->second.erase(dni)
+
+            if (correcto == 1) {
                 result = true;
             }
+
         } 
     }
 
