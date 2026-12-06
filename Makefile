@@ -3,7 +3,7 @@
 #
 # make                    -> compila todo (ejecutables en bin/)
 # make doc                -> genera la documentación con Doxygen en doc/
-# make clean              -> borra objetos, ejecutables y la carpeta build/
+# make clean              -> borra objetos, ejecutables
 # make tgz                -> limpia y crea ../practicafinal.tgz
 #
 
@@ -38,7 +38,7 @@ doc: | $(OBJ)
 	doxygen $(OBJ)/Doxyfile
 
 clean:
-	rm -rf $(OBJ) $(BIN) build
+	rm -rf $(OBJ) $(BIN)
 
 tgz: clean
 	cd .. && tar zcvf practicafinal.tgz $(notdir $(CURDIR))

@@ -227,7 +227,7 @@ istream& operator>>(istream &is, SistemaMatriculas &sm){
         }
         else{
             iss >> es;
-            sm.estudiantes.insert(es);
+            sm.estudiantes.insert(make_pair(es.getId(), es));
             sm.matriculas[asig.getNombre()].insert(es.getId());
         }
     }
@@ -237,23 +237,14 @@ istream& operator>>(istream &is, SistemaMatriculas &sm){
 
 ostream& operator<<(ostream &os, const SistemaMatriculas &sm)
 {
-    bool encontrado = false;
-    map<string, set<string>>::const_iterator it;
-    for(it=sm.matriculas.begin();it!=sm.matriculas.end();it++){
-        // Añadimos el nombre de la asignatura.
+    for(auto it = sm.matriculas.begin(); it != sm.matriculas.end(); ++it){
         os << it->first << '\n';
-        // Añadimos estudiante.
-        set<string>::const_iterator it_id;
-        for (it_id = it->second.begin(); it_id != it->second.end(); ++it_id){
-            encontrado = false;
-            set<Estudiante>::const_iterator it_est;
 
-            for (it_est = sm.estudiantes.begin();!encontrado && (it_est != sm.estudiantes.end()); ++it_est){
-                if (it_est->getId() == *it_id) {
-                    os << '\t' << *it_est << '\n';
-                    encontrado = true;
-                }
-            }
+        for(auto it_id = it->second.begin(); it_id != it->second.end(); ++it_id){
+            auto it_est = sm.estudiantes.find(*it_id);
+
+            if(it_est != sm.estudiantes.end())
+                os << '\t' << it_est->second << '\n';
         }
     }
 
@@ -297,7 +288,7 @@ bool SistemaMatriculas::calificar(const string& asig, const string& dni, float n
 }
         
 
-bool SistemaMatriculas::listarExpediente(const string& dni, ostream& os = cout) const{
+bool SistemaMatriculas::listarExpediente(const string& dni, ostream& os) const{
     bool result = false;
 
     auto it = estudiantes.find(dni);

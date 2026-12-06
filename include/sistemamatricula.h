@@ -137,6 +137,9 @@ class SistemaMatriculas{
         int listarHistorialEstudiante(const string& dni, ostream& os = cout) const;
         void listarUltimos(size_t n, ostream& os = cout) const;
 
+        friend istream& operator>>(istream &is, SistemaMatriculas &sm);
+        friend ostream& operator<<(ostream &os, const SistemaMatriculas &sm);
+
 
 };
 
