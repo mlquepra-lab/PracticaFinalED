@@ -8,10 +8,16 @@
 
 #include "estudiante.h"
 #include "asignatura.h"
+#include "calificacion.h
+#include "historialmatricula.h"
 #include <iostream>
 #include <set>
 #include <string>
 #include <map>
+#include <list>
+#include <unordered_map>
+#include <deque>
+#include <ctime>
 
 
 /**
@@ -24,7 +30,19 @@ class SistemaMatriculas{
         map<string, Estudiante> estudiantes; // ID -> Estudiante
         set<Asignatura> asignaturas; // Asignaturas únicas
         map<string, set<string>> matriculas; // Asignatura -> IDs estudiante
-    
+        
+        // Acceso O(1) de media, frente al O(log n) del map.
+        // No es necesario el orden ya que ya existe estudiantes.
+        // Se usa list ya que borrar en medio de un vector es O(n), en la lista insertar es O(1)
+        unordered_map<string, list<Calificacion>> expedientes;   // DNI -> calificaciones del estudiante
+
+        // Cada movimiento se añade al final con push_back, en O(1).
+        // Frente a list, tiene acceso por índice y mejor localidad en memoria, y no hace falta insertar en medio.
+        deque<HistorialMatriculas> historial;        // movimientos en orden cronológico
+        static const size_t MAX_HISTORIAL = 1000;    // tope de movimientos guardados
+        int contadorMovimientos;     // nº de orden del siguiente movimiento
+        
+        void registrar(const string& dni, const string& asig, const string& tipo);
     public:
 
         /**
@@ -92,13 +110,8 @@ class SistemaMatriculas{
         // * El DNI identifica al compañero.
         // * El entero indica cuántas asignaturas comparten.
         // * El vector permite ordenar los resultados por coincidencias.
+        void asignaturasComunes(const string& dni1, const string& dni2);
 
-        // * Idea de metodo, devolver estudiantes que tienen la misma letra del nombre
-        // * O algo del estilo
-        // * Estructura recomendada: vector<Estudiante>.
-
-        // * Idea de metodo, asignaturas que tienen misma letra inicial
-        // * Estructura recomendada: vector<string>.
 
         // * Idea de metodo, Expediente académico
         // * Estructura recomendada: list de calificaciones.
@@ -108,12 +121,21 @@ class SistemaMatriculas{
         // * Asignatura.
         // * Nota obtenida.
         // * Convocatoria o fecha de examen.
+        bool calificar(const string& asig, const string& dni, float nota, const string& convocatoria);
+        bool listarExpediente(const string& dni, ostream& os = cout) const;
+        float notaMedia(const string& dni) const;   // -1 si no tiene calificaciones
+
+        // Como diseño se dejan las notas aunque el estudiante sea borrado, ya que es su historial
 
         // * Idea de metodo, Historial de matrículas
         // * Estructura recomendada: deque.
         // * Cuándo se matriculó de una asignatura.
         // * Cuándo se desmatriculó.
         // * Qué asignatura abandonó
+        void listarHistorial(ostream& os) const;
+        int listarHistorialEstudiante(const string& dni, ostream& os) const;
+        void listarUltimos(size_t n, ostream& os) const;
+
 
 };
 
