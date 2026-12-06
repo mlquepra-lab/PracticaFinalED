@@ -141,10 +141,14 @@ int main(){
                 break;
             }
             case 7:
-                sistema.listarEstudiantes();
+                cout << "\n";
+                cout << "LISTA ESTUDIANTES: \n";
+                cout << sistema.listarEstudiantes();
                 break;
             case 8:
-                sistema.listarAsignaturas();
+                cout << "\n";
+                cout << "LISTA ASIGNATURAS: \n";
+                cout << sistema.listarAsignaturas();
                 break;
             case 9: {
                 string dni = leerDni("DNI: ");
