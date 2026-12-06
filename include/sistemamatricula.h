@@ -8,7 +8,7 @@
 
 #include "estudiante.h"
 #include "asignatura.h"
-#include "calificacion.h
+#include "calificacion.h"
 #include "historialmatricula.h"
 #include <iostream>
 #include <set>
@@ -90,7 +90,7 @@ class SistemaMatriculas{
         * @param dni id del estudiante desmatriculado.
         * @return Devuelve true si se ha eliminado y false en caso contrario.
         */
-        void desmatricularEstudiante(const string& asig, const string& dni);
+        bool desmatricularEstudiante(const string& asig, const string& dni);
 
 
         // ? REVISAR
@@ -98,6 +98,7 @@ class SistemaMatriculas{
 
         std::string listarAsignaturas() const;
 
+        bool listarAsigEstudiante(const string& dni, ostream& os = cout) const;
 
         // ! Explicar porque hemos usado esas estructuras
         // ! Hay que hacer otras clases para facilitar su uso
@@ -110,7 +111,7 @@ class SistemaMatriculas{
         // * El DNI identifica al compañero.
         // * El entero indica cuántas asignaturas comparten.
         // * El vector permite ordenar los resultados por coincidencias.
-        void asignaturasComunes(const string& dni1, const string& dni2);
+        vector<string> asignaturasComunes(const string& dni1, const string& dni2)const;
 
 
         // * Idea de metodo, Expediente académico
@@ -132,9 +133,9 @@ class SistemaMatriculas{
         // * Cuándo se matriculó de una asignatura.
         // * Cuándo se desmatriculó.
         // * Qué asignatura abandonó
-        void listarHistorial(ostream& os) const;
-        int listarHistorialEstudiante(const string& dni, ostream& os) const;
-        void listarUltimos(size_t n, ostream& os) const;
+        void listarHistorial(ostream& os = cout) const;
+        int listarHistorialEstudiante(const string& dni, ostream& os = cout) const;
+        void listarUltimos(size_t n, ostream& os = cout) const;
 
 
 };

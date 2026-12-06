@@ -10,7 +10,7 @@ vector<string> extraerPalabras(const string& cadena)
     string palabra = "";
     bool inicio = false;
 
-    for(int i=0; i<cadena.size();i++) {
+    for(size_t i=0; i<cadena.size();i++) {
         if (cadena[i] == ' '){
             if(inicio) {
                 palabras.push_back(palabra);
@@ -38,7 +38,7 @@ void procesarPalabra(string& palabra)
     if (!palabra.empty()){
         if(palabra[0]>='a' && palabra[0]<='z')
             palabra[0] -= 32;
-        for(int i=1;i<palabra.size();i++){
+        for(size_t i=1;i<palabra.size();i++){
             if(palabra[i]>='A' && palabra[i]<='Z')
                 palabra[i] += 32;
         }       
@@ -49,7 +49,7 @@ void procesarPalabra(string& palabra)
 string transformarPalabras(vector<string> &palabras)
 {
     string cadena="";
-    for(int i=0;i<palabras.size();i++){
+    for(size_t i=0;i<palabras.size();i++){
         procesarPalabra(palabras[i]);
         cadena += palabras[i];
         cadena += " ";

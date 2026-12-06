@@ -115,12 +115,12 @@ bool Estudiante::operator < (const Estudiante &otro) const
 istream& operator>>(istream &is, Estudiante &es){
     string linea;
     string aux;
-    int i=0;
-    const int PALABRAS_MINIMAS=3;
+    size_t i=0;
+    const size_t PALABRAS_MINIMAS=3;
     bool coma=false;
 
     getline(is >> ws, linea);
-    vector<string> palabras = es.extraerPalabras(linea);
+    vector<string> palabras = extraerPalabras(linea);
 
     //Retornamos flujo si el número de palabras no es suficiente
     if(palabras.size()<PALABRAS_MINIMAS){
@@ -144,9 +144,18 @@ istream& operator>>(istream &is, Estudiante &es){
 
         i++;
     }
-    if(!aux.empty())
-        aux.pop_back();
 
+    // Sin coma, o con la coma en la última palabra: no queda DNI
+    if (!coma || i >= palabras.size()) {
+        es.setApellidos("");
+        es.setNombre("");
+        es.setId("");
+        return is;
+    }
+
+    if(!aux.empty()){
+        aux.pop_back();
+    }
     es.setApellidos(aux);
     
     aux="";
@@ -155,8 +164,10 @@ istream& operator>>(istream &is, Estudiante &es){
         aux+=" ";
         i++;
     }
-    if(!aux.empty())
+    if(!aux.empty()){
         aux.pop_back();
+    }
+    
     es.setNombre(aux);
 
     es.setId(palabras[i]);
@@ -164,7 +175,6 @@ istream& operator>>(istream &is, Estudiante &es){
     return is;
 
 }
-
 
 ostream& operator<<(ostream &os, const Estudiante &es){
 
