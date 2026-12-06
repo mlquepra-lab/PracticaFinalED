@@ -115,6 +115,6 @@ class SistemaMatriculas{
         // * Cuándo se desmatriculó.
         // * Qué asignatura abandonó
 
-}
+};
 
 #endif

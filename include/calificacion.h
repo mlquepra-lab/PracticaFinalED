@@ -12,7 +12,7 @@ class Calificacion{
         string asignatura;
         float nota;
         string convocatoria;
-        
+
     public:
         Calificacion(string dni, string asignatura, float nota, string convocatoria);
 
@@ -23,6 +23,6 @@ class Calificacion{
 
         void setNota(float nota);
         string mostrar() const;
-}
+};
 
 #endif
