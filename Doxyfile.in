@@ -1,0 +1,10 @@
+PROJECT_NAME           = "Práctica Final. Sistema de matrículas"
+OUTPUT_DIRECTORY       = "@CMAKE_SOURCE_DIR@/doc/"
+INPUT                  = "@CMAKE_SOURCE_DIR@/include" \
+                         "@CMAKE_SOURCE_DIR@/src" \
+                         "@CMAKE_SOURCE_DIR@/doc"
+FILE_PATTERNS          = *.h *.cpp *.dox
+GENERATE_LATEX         = NO
+IMAGE_PATH             = @CMAKE_SOURCE_DIR@/doc
+EXTRACT_PRIVATE        = NO
+HIDE_UNDOC_MEMBERS     = YES

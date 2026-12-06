@@ -28,7 +28,7 @@ class Estudiante{
     * @param nombre Nombre del estudiante.
     * @param apellidos Apellidos del estudiante.
     */
-    Estudiante(const string& dni, const string& nombre, const string& apellidos);
+    Estudiante(const std::string& dni, const std::string& nombre, const std::string& apellidos);
 
     /**
     * @brief Constructor leyendo desde un flujo de entrada.

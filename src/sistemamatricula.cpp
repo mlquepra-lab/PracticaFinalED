@@ -3,6 +3,7 @@
 #include <utility>
 #include <string>
 #include <iostream>
+#include <sstream>
 #include <vector>
 
 using namespace std;
@@ -12,23 +13,24 @@ void SistemaMatriculas::registrar(const string& dni, const string& asig, const s
 
     historial.push_back(HistorialMatriculas(dni, asig, tipo, to_string(contadorMovimientos)));
 
-    if(historial.size() > MAX_HISTORIAL)
+    if(historial.size() > MAX_HISTORIAL){
         historial.pop_front();      // descartamos el más antiguo
+    }
 }
 
-bool SistemaMatriculas::darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos)    
+bool SistemaMatriculas::darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos){
     bool result = false;
     Estudiante nuevo(dni, nombre, apellidos);
-    // Pongo dni = id para que lo formate y sean equivalentes
-    dni = nuevo.getId();
+    // El id ya está validado y con la letra en mayúscula: es la clave del map
+    string id = nuevo.getId();
 
-    if (!dni.empty() && estudiantes.find(dni) == estudiantes.end()) {
-        pair<string,Estudiante> estudiante = make_pair(dni, nuevo);
+    if (!id.empty() && estudiantes.find(id) == estudiantes.end()) {
+        pair<string,Estudiante> estudiante = make_pair(id, nuevo);
 
         estudiantes.insert(estudiante);
 
         result = true;
-    } 
+    }
 
     return result;
 }
@@ -46,6 +48,7 @@ bool SistemaMatriculas::darBajaEstudiante(const string& dni){
                 registrar(dni, it->first, "BAJA");
             }
         }
+        expedientes.erase(dni);     // y su expediente
         estudiantes.erase(dni);
 
         result = true;
@@ -72,9 +75,22 @@ bool SistemaMatriculas::eliminarAsignatura(const string& asig){
     bool result = false;
 
     if(asignaturas.find(asig) != asignaturas.end()){
-        // Eliminar al estudiante del sistema
+        // Eliminar la asignatura y sus matrículas
         matriculas.erase(asig);
         asignaturas.erase(asig);
+
+        // Y las calificaciones de esa asignatura de todos los expedientes
+        for(auto it = expedientes.begin(); it != expedientes.end(); ++it){
+            auto c = it->second.begin();
+
+            while(c != it->second.end()){
+                if(c->getAsignatura() == asig)
+                    c = it->second.erase(c);    // erase devuelve el siguiente
+                else
+                    ++c;
+            }
+        }
+
         result = true;
     }
 
@@ -82,17 +98,16 @@ bool SistemaMatriculas::eliminarAsignatura(const string& asig){
 }
 
 bool SistemaMatriculas::matricularEstudiante(const string& asig, const string& dni){
-    
+
     bool result = false;
-    bool no_introducida = false;
     // Si esta dado de alta
     if((estudiantes.find(dni) != estudiantes.end())){
-        
+
         // Busca la asignatura, si existe y no esta en matriculas la introduce
-        if(matriculas.find(asig) == matriculas.end() && asignaturas.find(asig) != matriculas.end())
+        if(matriculas.find(asig) == matriculas.end() && asignaturas.find(asig) != asignaturas.end())
             matriculas.insert(make_pair(asig,set<string>()));
 
-        // Asigna un iterador a la asignatura 
+        // Asigna un iterador a la asignatura
         map<string, set<string>>::iterator it = matriculas.find(asig);
 
 
@@ -103,15 +118,15 @@ bool SistemaMatriculas::matricularEstudiante(const string& asig, const string& d
                 it->second.insert(dni);
                 registrar(dni, asig, "MATRICULA");
                 result = true;
-            } 
-        } 
+            }
+        }
     }
 
     return result;
 }
 
 bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string& dni){
-    
+
     bool result = false;
 
     if((estudiantes.find(dni) != estudiantes.end())){
@@ -120,14 +135,14 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
 
         if(it != matriculas.end()){
 
-            int correcto = it->second.erase(dni)
+            int correcto = it->second.erase(dni);
 
             if (correcto == 1) {
                 registrar(dni, asig, "BAJA");
                 result = true;
             }
 
-        } 
+        }
     }
 
     return result;
@@ -155,11 +170,45 @@ string SistemaMatriculas::listarAsignaturas() const{
     return oss.str();
 }
 
+// Devuelve false si el estudiante no existe
+bool SistemaMatriculas::listarAsigEstudiante(const string& dni, ostream& os) const{
+    bool result = false;
+
+    auto itEst = estudiantes.find(dni);
+
+    if(itEst != estudiantes.end()){
+        os << "Asignaturas de " << itEst->second << ":" << endl;
+
+        for(auto it = matriculas.begin(); it != matriculas.end(); ++it){
+            if(it->second.find(dni) != it->second.end())
+                os << "  " << it->first << endl;
+        }
+
+        result = true;
+    }
+
+    return result;
+}
+
 // * Implementar << y >> 
-// * FORMATO ¿? 
+/*
+    FORMATO PARA EL OPERADOR << y >>
+
+    Asignatura n_estudiantes
+        estudiante 1 (Formato << estudiante normal)
+        estudiante 2
+        estudiante 3
+
+    Asignatura2 n_estudiantes
+        estudiante 1
+        estudiante 2
+        estudiante 3
+
+
+    Y así (Se puede hacer sin lo del número y tal?) -> Usar tabuladores
+
+*/
 istream& operator>>(istream &is, SistemaMatriculas &sm){
-
-
     string linea;
     Asignatura asig("aux");
     Estudiante es("aux", "aux", "aux");
@@ -183,8 +232,7 @@ istream& operator>>(istream &is, SistemaMatriculas &sm){
         }
     }
 
-    return is;
-
+    return is;  
 }
 
 ostream& operator<<(ostream &os, const SistemaMatriculas &sm)
@@ -212,26 +260,7 @@ ostream& operator<<(ostream &os, const SistemaMatriculas &sm)
     return os;
 }
 
-/*
-    FORMATO PARA EL OPERADOR << y >>  
-
-    Asignatura n_estudiantes
-        estudiante 1 (Formato << estudiante normal)
-        estudiante 2
-        estudiante 3
-
-    Asignatura2 n_estudiantes
-        estudiante 1
-        estudiante 2
-        estudiante 3
-
-
-    Y así (Se puede hacer sin lo del número y tal?) -> Usar tabuladores
-
-*/
-
-
-vector<string> SistemaMatriculas::asignaturasComunes(const string& dni1, const string& dni2){
+vector<string> SistemaMatriculas::asignaturasComunes(const string& dni1, const string& dni2) const{
     vector<string> comunes;
 
     for(auto it=matriculas.begin(); it != matriculas.end(); it++){
@@ -304,7 +333,7 @@ float SistemaMatriculas::notaMedia(const string& dni) const{
         media = suma / it->second.size();
     }
 
-    return media
+    return media;
 }
 
 void SistemaMatriculas::listarHistorial(ostream& os) const{

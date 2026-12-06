@@ -1,0 +1,75 @@
+/**
+@page uso_llm Uso de LLM
+
+@section llm_herramienta Herramienta utilizada
+
+Para realizar esta práctica hemos utilizado Claude (Anthropic) mediante chat durante los días 5 y 6 de diciembre de 2026.
+
+Antes de utilizarlo, el equipo ya había planteado el diseño inicial de la práctica y desarrollado una primera versión de las clases `Estudiante`, `Asignatura`, `SistemaMatriculas`, `Calificacion`, `HistorialMatriculas` y `Companero`, además de pensar posibles métodos adicionales.
+
+El asistente se ha utilizado principalmente para revisar el código, localizar errores y resolver algunas dudas durante el desarrollo.
+
+@section llm_usos Partes en las que se ha utilizado
+
+@subsection llm_revision 1. Revisión del código y detección de errores
+
+Le proporcionamos el enunciado y el código que teníamos desarrollado para comprobar si estábamos siguiendo correctamente los requisitos de la práctica.
+
+Durante la revisión se detectaron varios problemas, entre ellos:
+- Errores de compilación, como puntos y coma que faltaban, diferencias entre los tipos de retorno de algunos métodos y una llave sin abrir.
+- Un problema en `crearAsignatura`, ya que no se creaba la entrada correspondiente en el mapa de matrículas y, por tanto, `matricularEstudiante` no podía funcionar correctamente.
+- Diferencias entre el DNI utilizado como clave en el mapa de estudiantes y el DNI almacenado en el objeto `Estudiante`.
+- Un posible acceso fuera de los límites del vector en `operator>>` cuando la línea introducida no contenía una coma.
+- Una posible ambigüedad entre dos constructores de `Estudiante`.
+
+@subsection llm_correccion 2. Corrección de errores y mejoras
+
+A partir de los problemas encontrados fuimos revisando y modificando el código. En algunos casos utilizamos ejemplos propuestos por el asistente, que después adaptamos a nuestra forma de programar.
+
+Algunos de los cambios realizados fueron:
+- Mejorar la validación del DNI en `Estudiante::setId` y controlar qué ocurre cuando el DNI no es válido.
+- Añadir comprobaciones en `Estudiante::operator>>` para evitar errores cuando la línea no contiene una coma.
+- Corregir varios métodos de `SistemaMatriculas`, especialmente los relacionados con la creación de asignaturas, las matrículas y los listados.
+- Hacer que la clase `Asignatura` utilice el nombre como clave y que su `operator<` compare únicamente los nombres.
+
+También preguntamos por las diferencias entre devolver `bool` o utilizar un tipo enumerado en las operaciones del sistema. Finalmente, decidimos mantener `bool`, ya que era suficiente para indicar si una operación se había realizado correctamente o no.
+
+@subsection llm_adicionales 3. Métodos adicionales (parte opcional)
+
+Las funcionalidades que queríamos añadir fueron propuestas por el equipo. Consultamos al asistente para valorar qué estructuras de datos podían encajar mejor y cómo implementar algunas de ellas.
+
+Las funcionalidades trabajadas fueron:
+- Compañeros de asignaturas: utilizamos un `vector<Companero>` para guardar los resultados y un `map<string,int>` para contar las asignaturas que comparte cada estudiante. También planteamos un método para consultar las asignaturas comunes entre dos estudiantes.
+- Expediente académico: utilizamos un `unordered_map<string, list<Calificacion>>` para relacionar cada DNI con sus calificaciones. Consultamos cómo comprobar que un estudiante está matriculado, que la nota es válida y que no se repite una convocatoria, además de cómo calcular la nota media.
+- Historial de matrículas: utilizamos un `deque<HistorialMatriculas>` para guardar los últimos movimientos y limitar el número de registros almacenados. También consultamos cómo llevar un contador de orden en lugar de utilizar una fecha real.
+
+Durante esta parte también resolvimos dudas sobre el funcionamiento de algunas operaciones de los contenedores, como la diferencia entre `operator[]` y `find`.
+
+@subsection llm_menu 4. Menú interactivo
+
+También utilizamos el asistente para orientarnos sobre cómo organizar el `main` y las distintas opciones del menú.
+
+Nos ayudó a plantear un bucle con `switch`, la lectura de datos mediante `getline`, el uso de `istringstream` para controlar las entradas y una función con plantilla para leer números.
+
+A partir de estas indicaciones, el equipo desarrolló y probó el menú con las distintas opciones de la aplicación.
+
+@subsection llm_comentarios 5. Comentarios y documentación
+
+Consultamos cómo organizar los comentarios del proyecto y la documentación con Doxygen. Nos orientó sobre qué información incluir en los archivos `.h` y qué comentarios dejar dentro de los `.cpp`.
+
+También revisamos la documentación de `estudiante.h` para comprobar que describía correctamente el funcionamiento de la clase.
+
+@subsection llm_asesoria 6. Organización del trabajo
+
+Por último, utilizamos el asistente para revisar qué aspectos quedaban pendientes según el enunciado, como el menú, los ficheros de datos, las pruebas, la justificación de las estructuras de datos, el análisis de eficiencia, la documentación, el `Makefile` y el `readme.txt`.
+
+También nos orientó sobre cómo organizar las pruebas y nos proporcionó ejemplos de un `Makefile` y de un programa de pruebas.
+
+@section llm_justificacion Justificación
+
+En general, hemos utilizado el asistente como una herramienta de apoyo durante el desarrollo de la práctica. Nos ha servido para resolver dudas, encontrar errores y conocer otras formas de implementar algunas partes del programa.
+
+El diseño inicial, las clases y las funcionalidades adicionales fueron planteados por el equipo. Las sugerencias recibidas se revisaron y adaptaron antes de incorporarlas al proyecto.
+
+Hemos intentado comprender los cambios realizados para poder explicar el funcionamiento del código y justificar las decisiones tomadas durante la defensa de la práctica.
+*/

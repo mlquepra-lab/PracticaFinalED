@@ -24,8 +24,9 @@ void Asignatura::setNombre(const string& nom){
         if(nombre == "")
             nombre = "Indeterminado";
     }
-    else
+    else{
         nombre = "Indeterminado";
+    }
 }
 
 istream& operator>>(istream &is, Asignatura &as){
