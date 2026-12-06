@@ -190,9 +190,7 @@ bool SistemaMatriculas::listarAsigEstudiante(const string& dni, ostream& os) con
     return result;
 }
 
-// * PENDIENTE: operadores << y >> de SistemaMatriculas (carga y guardado en fichero).
-// * Un operador de flujo no puede ser método de la clase: tiene que ser friend
-// * y definirse sin "SistemaMatriculas::".
+// * Implementar << y >> 
 /*
     FORMATO PARA EL OPERADOR << y >>
 
@@ -210,7 +208,57 @@ bool SistemaMatriculas::listarAsigEstudiante(const string& dni, ostream& os) con
     Y así (Se puede hacer sin lo del número y tal?) -> Usar tabuladores
 
 */
+istream& operator>>(istream &is, SistemaMatriculas &sm){
+    string linea;
+    Asignatura asig("aux");
+    Estudiante es("aux", "aux", "aux");
+    while(getline(is, linea)){
+        istringstream iss(linea);
 
+        // Si el primer caracter no es tab
+        if(linea.empty()){
+
+        }
+        else if(linea[0]!='\t'){
+            // Usamos flujo de string para inicializar    
+            iss >> asig;
+            sm.asignaturas.insert(asig);
+            sm.matriculas[asig.getNombre()];
+        }
+        else{
+            iss >> es;
+            sm.estudiantes.insert(es);
+            sm.matriculas[asig.getNombre()].insert(es.getId());
+        }
+    }
+
+    return is;  
+}
+
+ostream& operator<<(ostream &os, const SistemaMatriculas &sm)
+{
+    bool encontrado = false;
+    map<string, set<string>>::const_iterator it;
+    for(it=sm.matriculas.begin();it!=sm.matriculas.end();it++){
+        // Añadimos el nombre de la asignatura.
+        os << it->first << '\n';
+        // Añadimos estudiante.
+        set<string>::const_iterator it_id;
+        for (it_id = it->second.begin(); it_id != it->second.end(); ++it_id){
+            encontrado = false;
+            set<Estudiante>::const_iterator it_est;
+
+            for (it_est = sm.estudiantes.begin();!encontrado && (it_est != sm.estudiantes.end()); ++it_est){
+                if (it_est->getId() == *it_id) {
+                    os << '\t' << *it_est << '\n';
+                    encontrado = true;
+                }
+            }
+        }
+    }
+
+    return os;
+}
 
 vector<string> SistemaMatriculas::asignaturasComunes(const string& dni1, const string& dni2) const{
     vector<string> comunes;
@@ -247,9 +295,9 @@ bool SistemaMatriculas::calificar(const string& asig, const string& dni, float n
 
     return result;
 }
+        
 
-
-bool SistemaMatriculas::listarExpediente(const string& dni, ostream& os) const{
+bool SistemaMatriculas::listarExpediente(const string& dni, ostream& os = cout) const{
     bool result = false;
 
     auto it = estudiantes.find(dni);
@@ -320,4 +368,5 @@ void SistemaMatriculas::listarUltimos(size_t num, ostream& os) const{
     for(size_t i = inicio; i < historial.size(); i++){
         os << historial[i].mostrar() << endl;
     }
+        
 }

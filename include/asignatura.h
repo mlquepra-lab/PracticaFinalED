@@ -13,7 +13,6 @@
  * @brief Gestiona las asignaturas de la base da datos.
 */
 class Asignatura {
-    
     private:
 
         std::string nombre;
