@@ -1,3 +1,4 @@
+
 #include <string>
 #include <cctype>
 #include <vector>
@@ -14,12 +15,6 @@ Estudiante::Estudiante(const string& dni, const string& nombre, const string& ap
 
 Estudiante::Estudiante(istream &is){
     is >> *this;
-}
-
-Estudiante::Estudiante(string i, string nom, string ap){
-    setId(i);
-    setNombre(nom);
-    setApellidos(ap);
 }
 
 string Estudiante::getId() const{

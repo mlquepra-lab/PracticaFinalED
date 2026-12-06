@@ -12,11 +12,12 @@ void SistemaMatriculas::registrar(const string& dni, const string& asig, const s
 
     historial.push_back(HistorialMatriculas(dni, asig, tipo, to_string(contadorMovimientos)));
 
-    if(historial.size() > MAX_HISTORIAL)
+    if(historial.size() > MAX_HISTORIAL){
         historial.pop_front();      // descartamos el más antiguo
+    }
 }
 
-bool SistemaMatriculas::darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos)    
+bool SistemaMatriculas::darAltaEstudiante(const string& dni, const string& nombre, const string& apellidos){  
     bool result = false;
     Estudiante nuevo(dni, nombre, apellidos);
     // Pongo dni = id para que lo formate y sean equivalentes
@@ -299,5 +300,4 @@ void SistemaMatriculas::listarUltimos(size_t num, ostream& os) const{
     for(size_t i = inicio; i < historial.size(); i++){
         os << historial[i].mostrar() << endl;
     }
-        
 }
