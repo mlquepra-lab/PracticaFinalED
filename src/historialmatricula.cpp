@@ -30,7 +30,6 @@ string HistorialMatriculas::mostrar() const{
     string aux = "DNI: " + dni + "\n";
     aux += "Asignatura: " + asignatura + "\n";
     aux += "Tipo de movimiento: " + tipoMovimiento + "\n";
-    aux += "Fecha: " + fecha + "\n";
-
+    
     return aux;
 }

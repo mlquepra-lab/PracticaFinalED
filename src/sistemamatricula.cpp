@@ -154,8 +154,13 @@ bool SistemaMatriculas::desmatricularEstudiante(const string& asig, const string
 // * REVISAR TODOS ESTOS MÉTODOS
 string SistemaMatriculas::listarEstudiantes() const{
     ostringstream oss;
+    set <Estudiante> lista;
     for(auto it = estudiantes.begin(); it != estudiantes.end(); it++){
-        oss << it->second;
+        lista.insert(it->second);
+    }
+
+    for (auto it2 = lista.begin(); it2 != lista.end(); it2++){
+        oss << *it2;
         oss << '\n';
     }
 
