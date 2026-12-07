@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['revisión_20del_20código_20y_20detección_20de_20errores_0',['1. Revisión del código y detección de errores',['../uso_llm.html#llm_revision',1,'']]]
+  ['que_20se_20ha_20utilizado_0',['Partes en las que se ha utilizado',['../uso_llm.html#llm_usos',1,'']]]
 ];

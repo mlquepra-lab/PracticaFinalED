@@ -111,6 +111,124 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classCalificac
   <div class="headertitle"><div class="title">Calificacion Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Representa la nota de un estudiante en una asignatura y convocatoria.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="calificacion_8h_source.html">calificacion.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a953b54f2c3c5ec59b41c285e5eda3697" id="r_a953b54f2c3c5ec59b41c285e5eda3697"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a953b54f2c3c5ec59b41c285e5eda3697">Calificacion</a> (string dni, string asignatura, float nota, string convocatoria)</td></tr>
+<tr class="memdesc:a953b54f2c3c5ec59b41c285e5eda3697"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una calificación.  <br /></td></tr>
+<tr class="memitem:a65e08e32e8042a4094deaba8578d8fa6" id="r_a65e08e32e8042a4094deaba8578d8fa6"><td class="memItemLeft"><a id="a65e08e32e8042a4094deaba8578d8fa6" name="a65e08e32e8042a4094deaba8578d8fa6"></a>
+string&#160;</td><td class="memItemRight"><b>getDni</b> () const</td></tr>
+<tr class="memdesc:a65e08e32e8042a4094deaba8578d8fa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve el id del estudiante. <br /></td></tr>
+<tr class="memitem:a57bef56342d11cd7b4b9e6e52ca71758" id="r_a57bef56342d11cd7b4b9e6e52ca71758"><td class="memItemLeft"><a id="a57bef56342d11cd7b4b9e6e52ca71758" name="a57bef56342d11cd7b4b9e6e52ca71758"></a>
+string&#160;</td><td class="memItemRight"><b>getAsignatura</b> () const</td></tr>
+<tr class="memdesc:a57bef56342d11cd7b4b9e6e52ca71758"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve la asignatura. <br /></td></tr>
+<tr class="memitem:a0a331ec6a2bffcc5114554484fb4eb44" id="r_a0a331ec6a2bffcc5114554484fb4eb44"><td class="memItemLeft"><a id="a0a331ec6a2bffcc5114554484fb4eb44" name="a0a331ec6a2bffcc5114554484fb4eb44"></a>
+float&#160;</td><td class="memItemRight"><b>getNota</b> () const</td></tr>
+<tr class="memdesc:a0a331ec6a2bffcc5114554484fb4eb44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve la nota. <br /></td></tr>
+<tr class="memitem:ac98a46b32844fffe649ca105250e3ae3" id="r_ac98a46b32844fffe649ca105250e3ae3"><td class="memItemLeft"><a id="ac98a46b32844fffe649ca105250e3ae3" name="ac98a46b32844fffe649ca105250e3ae3"></a>
+string&#160;</td><td class="memItemRight"><b>getConvocatoria</b> () const</td></tr>
+<tr class="memdesc:ac98a46b32844fffe649ca105250e3ae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve la convocatoria. <br /></td></tr>
+<tr class="memitem:a6c528ab4b32af749c0133203257da04d" id="r_a6c528ab4b32af749c0133203257da04d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6c528ab4b32af749c0133203257da04d">setNota</a> (float nota)</td></tr>
+<tr class="memdesc:a6c528ab4b32af749c0133203257da04d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica la nota.  <br /></td></tr>
+<tr class="memitem:a86eb03fd34d2f840f8bca7a1731412bd" id="r_a86eb03fd34d2f840f8bca7a1731412bd"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a86eb03fd34d2f840f8bca7a1731412bd">mostrar</a> () const</td></tr>
+<tr class="memdesc:a86eb03fd34d2f840f8bca7a1731412bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Genera el texto de la calificación.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Representa la nota de un estudiante en una asignatura y convocatoria. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a953b54f2c3c5ec59b41c285e5eda3697" name="a953b54f2c3c5ec59b41c285e5eda3697"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a953b54f2c3c5ec59b41c285e5eda3697">&#9670;&#160;</a></span>Calificacion()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Calificacion::Calificacion </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>asignatura</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>nota</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>convocatoria</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea una calificación. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+    <tr><td class="paramname">asignatura</td><td><a class="el" href="classAsignatura.html" title="Gestiona las asignaturas de la base da datos.">Asignatura</a> calificada. </td></tr>
+    <tr><td class="paramname">nota</td><td>Nota obtenida. </td></tr>
+    <tr><td class="paramname">convocatoria</td><td>Convocatoria del examen. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a86eb03fd34d2f840f8bca7a1731412bd" name="a86eb03fd34d2f840f8bca7a1731412bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86eb03fd34d2f840f8bca7a1731412bd">&#9670;&#160;</a></span>mostrar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string Calificacion::mostrar </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Genera el texto de la calificación. </p>
+<dl class="section return"><dt>Returns</dt><dd>Cadena con el DNI, la asignatura, la nota y la convocatoria. </dd></dl>
+
+</div>
+</div>
+<a id="a6c528ab4b32af749c0133203257da04d" name="a6c528ab4b32af749c0133203257da04d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c528ab4b32af749c0133203257da04d">&#9670;&#160;</a></span>setNota()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Calificacion::setNota </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>nota</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Modifica la nota. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nota</td><td>Nueva nota. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>include/<a class="el" href="calificacion_8h_source.html">calificacion.h</a></li>
 <li>src/<b>calificacion.cpp</b></li>

@@ -111,6 +111,97 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classHistorial
   <div class="headertitle"><div class="title">HistorialMatriculas Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Representa un movimiento (matrícula o baja) del historial.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="historialmatricula_8h_source.html">historialmatricula.h</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a99ccaa6bc963e4706b7c5f7084c93d49" id="r_a99ccaa6bc963e4706b7c5f7084c93d49"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a99ccaa6bc963e4706b7c5f7084c93d49">HistorialMatriculas</a> (string dni, string asignatura, string tipoMovimiento, string fecha)</td></tr>
+<tr class="memdesc:a99ccaa6bc963e4706b7c5f7084c93d49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea un movimiento.  <br /></td></tr>
+<tr class="memitem:a5299b87c75b2d9646621e33ed1cef1b9" id="r_a5299b87c75b2d9646621e33ed1cef1b9"><td class="memItemLeft"><a id="a5299b87c75b2d9646621e33ed1cef1b9" name="a5299b87c75b2d9646621e33ed1cef1b9"></a>
+string&#160;</td><td class="memItemRight"><b>getDni</b> () const</td></tr>
+<tr class="memdesc:a5299b87c75b2d9646621e33ed1cef1b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve el id del estudiante. <br /></td></tr>
+<tr class="memitem:a01ef5fd6c3c2e001fb09b2b8efff8051" id="r_a01ef5fd6c3c2e001fb09b2b8efff8051"><td class="memItemLeft"><a id="a01ef5fd6c3c2e001fb09b2b8efff8051" name="a01ef5fd6c3c2e001fb09b2b8efff8051"></a>
+string&#160;</td><td class="memItemRight"><b>getAsignatura</b> () const</td></tr>
+<tr class="memdesc:a01ef5fd6c3c2e001fb09b2b8efff8051"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve la asignatura. <br /></td></tr>
+<tr class="memitem:a60a63b6c0475edfc9bea73c79be61742" id="r_a60a63b6c0475edfc9bea73c79be61742"><td class="memItemLeft"><a id="a60a63b6c0475edfc9bea73c79be61742" name="a60a63b6c0475edfc9bea73c79be61742"></a>
+string&#160;</td><td class="memItemRight"><b>getTipoMovimiento</b> () const</td></tr>
+<tr class="memdesc:a60a63b6c0475edfc9bea73c79be61742"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve el tipo de movimiento. <br /></td></tr>
+<tr class="memitem:a288bdbfd1fc0a846438e58e9c55a0664" id="r_a288bdbfd1fc0a846438e58e9c55a0664"><td class="memItemLeft"><a id="a288bdbfd1fc0a846438e58e9c55a0664" name="a288bdbfd1fc0a846438e58e9c55a0664"></a>
+string&#160;</td><td class="memItemRight"><b>getFecha</b> () const</td></tr>
+<tr class="memdesc:a288bdbfd1fc0a846438e58e9c55a0664"><td class="mdescLeft">&#160;</td><td class="mdescRight">Devuelve la fecha o número de orden. <br /></td></tr>
+<tr class="memitem:a638eef2da42042b0e7f2afbb133e2b98" id="r_a638eef2da42042b0e7f2afbb133e2b98"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a638eef2da42042b0e7f2afbb133e2b98">mostrar</a> () const</td></tr>
+<tr class="memdesc:a638eef2da42042b0e7f2afbb133e2b98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Genera el texto del movimiento.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Representa un movimiento (matrícula o baja) del historial. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a99ccaa6bc963e4706b7c5f7084c93d49" name="a99ccaa6bc963e4706b7c5f7084c93d49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99ccaa6bc963e4706b7c5f7084c93d49">&#9670;&#160;</a></span>HistorialMatriculas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">HistorialMatriculas::HistorialMatriculas </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>asignatura</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>tipoMovimiento</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>fecha</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Crea un movimiento. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+    <tr><td class="paramname">asignatura</td><td><a class="el" href="classAsignatura.html" title="Gestiona las asignaturas de la base da datos.">Asignatura</a> del movimiento. </td></tr>
+    <tr><td class="paramname">tipoMovimiento</td><td>"MATRICULA" o "BAJA". </td></tr>
+    <tr><td class="paramname">fecha</td><td>Fecha o número de orden. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a638eef2da42042b0e7f2afbb133e2b98" name="a638eef2da42042b0e7f2afbb133e2b98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a638eef2da42042b0e7f2afbb133e2b98">&#9670;&#160;</a></span>mostrar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string HistorialMatriculas::mostrar </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Genera el texto del movimiento. </p>
+<dl class="section return"><dt>Returns</dt><dd>Cadena con el DNI, la asignatura, el tipo y la fecha. </dd></dl>
+
+</div>
+</div>
 <hr/>The documentation for this class was generated from the following files:<ul>
 <li>include/<a class="el" href="historialmatricula_8h_source.html">historialmatricula.h</a></li>
 <li>src/<b>historialmatricula.cpp</b></li>

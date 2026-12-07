@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['eliminarasignatura_0',['eliminarAsignatura',['../classSistemaMatriculas.html#a2acc3ee4b1598357965b865ab03774aa',1,'SistemaMatriculas']]],
+  ['eliminarasignatura_0',['eliminarAsignatura',['../classSistemaMatriculas.html#a7d5424f22e5b6210e110461e2f9a21d5',1,'SistemaMatriculas']]],
   ['en_20las_20que_20se_20ha_20utilizado_1',['Partes en las que se ha utilizado',['../uso_llm.html#llm_usos',1,'']]],
   ['errores_2',['1. Revisión del código y detección de errores',['../uso_llm.html#llm_revision',1,'']]],
   ['errores_20y_20mejoras_3',['2. Corrección de errores y mejoras',['../uso_llm.html#llm_correccion',1,'']]],

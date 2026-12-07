@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['matricularestudiante_0',['matricularEstudiante',['../classSistemaMatriculas.html#af7b667a65fece98efde5e4c5b41d4a2d',1,'SistemaMatriculas']]]
+  ['historialmatriculas_0',['HistorialMatriculas',['../classHistorialMatriculas.html#a99ccaa6bc963e4706b7c5f7084c93d49',1,'HistorialMatriculas']]]
 ];

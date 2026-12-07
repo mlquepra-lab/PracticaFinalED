@@ -112,31 +112,140 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classSistemaMa
 </div><!--header-->
 <div class="contents">
 
-<p>Gestiona los estudiantes, asignaturas y la relación entre ellas.  
+<p>Gestiona los estudiantes, las asignaturas y la relación entre ellas.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="sistemamatricula_8h_source.html">sistemamatricula.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a60d39f617f9d2be36dece563d1a3a7a8" id="r_a60d39f617f9d2be36dece563d1a3a7a8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a60d39f617f9d2be36dece563d1a3a7a8">darAltaEstudiante</a> (const string &amp;dni, const string &amp;nombre, const string &amp;apellidos)</td></tr>
-<tr class="memdesc:a60d39f617f9d2be36dece563d1a3a7a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Introduce una estudiante al sistema.  <br /></td></tr>
-<tr class="memitem:a588630ea10559e0d83984f9dfc4a7da1" id="r_a588630ea10559e0d83984f9dfc4a7da1"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a588630ea10559e0d83984f9dfc4a7da1">darBajaEstudiante</a> (const string &amp;dni)</td></tr>
-<tr class="memdesc:a588630ea10559e0d83984f9dfc4a7da1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un estudiante del sistema.  <br /></td></tr>
-<tr class="memitem:adccef1593805d638273c57940223394a" id="r_adccef1593805d638273c57940223394a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adccef1593805d638273c57940223394a">crearAsignatura</a> (const string &amp;asig)</td></tr>
-<tr class="memdesc:adccef1593805d638273c57940223394a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Añade una asignatura al sistema.  <br /></td></tr>
-<tr class="memitem:a2acc3ee4b1598357965b865ab03774aa" id="r_a2acc3ee4b1598357965b865ab03774aa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2acc3ee4b1598357965b865ab03774aa">eliminarAsignatura</a> (const string &amp;asig)</td></tr>
-<tr class="memdesc:a2acc3ee4b1598357965b865ab03774aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Añade un estudiante al sistema.  <br /></td></tr>
-<tr class="memitem:af7b667a65fece98efde5e4c5b41d4a2d" id="r_af7b667a65fece98efde5e4c5b41d4a2d"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af7b667a65fece98efde5e4c5b41d4a2d">matricularEstudiante</a> (const string &amp;asig, const string &amp;dni)</td></tr>
-<tr class="memdesc:af7b667a65fece98efde5e4c5b41d4a2d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Añade un estudiante a una asignatura.  <br /></td></tr>
-<tr class="memitem:a4b52af8210ab03f21e9272bdbebcf119" id="r_a4b52af8210ab03f21e9272bdbebcf119"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4b52af8210ab03f21e9272bdbebcf119">desmatricularEstudiante</a> (const string &amp;asig, const string &amp;dni)</td></tr>
-<tr class="memdesc:a4b52af8210ab03f21e9272bdbebcf119"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un estudiante a una asignatura.  <br /></td></tr>
+<tr class="memitem:abd069f6d135899e2142eb07c1617ece2" id="r_abd069f6d135899e2142eb07c1617ece2"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abd069f6d135899e2142eb07c1617ece2">darAltaEstudiante</a> (const std::string &amp;dni, const std::string &amp;nombre, const std::string &amp;apellidos)</td></tr>
+<tr class="memdesc:abd069f6d135899e2142eb07c1617ece2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Da de alta a un estudiante.  <br /></td></tr>
+<tr class="memitem:a37ea408100dc28e4e9f658f71e08a0d4" id="r_a37ea408100dc28e4e9f658f71e08a0d4"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a37ea408100dc28e4e9f658f71e08a0d4">darBajaEstudiante</a> (const std::string &amp;dni)</td></tr>
+<tr class="memdesc:a37ea408100dc28e4e9f658f71e08a0d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Da de baja a un estudiante, con sus matrículas y su expediente.  <br /></td></tr>
+<tr class="memitem:a216aa283714e0db77d3fbeec7d0a45bd" id="r_a216aa283714e0db77d3fbeec7d0a45bd"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a216aa283714e0db77d3fbeec7d0a45bd">crearAsignatura</a> (const std::string &amp;asig)</td></tr>
+<tr class="memdesc:a216aa283714e0db77d3fbeec7d0a45bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Añade una asignatura al sistema.  <br /></td></tr>
+<tr class="memitem:a7d5424f22e5b6210e110461e2f9a21d5" id="r_a7d5424f22e5b6210e110461e2f9a21d5"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a7d5424f22e5b6210e110461e2f9a21d5">eliminarAsignatura</a> (const std::string &amp;asig)</td></tr>
+<tr class="memdesc:a7d5424f22e5b6210e110461e2f9a21d5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina una asignatura, sus matrículas y sus calificaciones.  <br /></td></tr>
+<tr class="memitem:a40021b667340c05eff4ae4cb97c18875" id="r_a40021b667340c05eff4ae4cb97c18875"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a40021b667340c05eff4ae4cb97c18875">matricularEstudiante</a> (std::string asig, const std::string &amp;dni)</td></tr>
+<tr class="memdesc:a40021b667340c05eff4ae4cb97c18875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Matricula a un estudiante en una asignatura.  <br /></td></tr>
+<tr class="memitem:aeb49d1bd88de184d1cf8aa63ef07f466" id="r_aeb49d1bd88de184d1cf8aa63ef07f466"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aeb49d1bd88de184d1cf8aa63ef07f466">desmatricularEstudiante</a> (const std::string &amp;asig, const std::string &amp;dni)</td></tr>
+<tr class="memdesc:aeb49d1bd88de184d1cf8aa63ef07f466"><td class="mdescLeft">&#160;</td><td class="mdescRight">Desmatricula a un estudiante de una asignatura.  <br /></td></tr>
+<tr class="memitem:add7c238ae172ccb4dbefca2c94238cc4" id="r_add7c238ae172ccb4dbefca2c94238cc4"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#add7c238ae172ccb4dbefca2c94238cc4">listarEstudiantes</a> () const</td></tr>
+<tr class="memdesc:add7c238ae172ccb4dbefca2c94238cc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista los estudiantes del sistema.  <br /></td></tr>
+<tr class="memitem:a3f2d601c22671687e611f82341011b0c" id="r_a3f2d601c22671687e611f82341011b0c"><td class="memItemLeft">std::string&#160;</td><td class="memItemRight"><a class="el" href="#a3f2d601c22671687e611f82341011b0c">listarAsignaturas</a> () const</td></tr>
+<tr class="memdesc:a3f2d601c22671687e611f82341011b0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista las asignaturas del sistema.  <br /></td></tr>
+<tr class="memitem:ac536b0326d2e57258d510fbf36408cea" id="r_ac536b0326d2e57258d510fbf36408cea"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ac536b0326d2e57258d510fbf36408cea">listarAsigEstudiante</a> (const std::string &amp;dni, std::ostream &amp;os=std::cout) const</td></tr>
+<tr class="memdesc:ac536b0326d2e57258d510fbf36408cea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lista las asignaturas de un estudiante.  <br /></td></tr>
+<tr class="memitem:aa4b16bd840bf7e655a3a73081243b9ac" id="r_aa4b16bd840bf7e655a3a73081243b9ac"><td class="memItemLeft">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa4b16bd840bf7e655a3a73081243b9ac">asignaturasComunes</a> (const std::string &amp;dni1, const std::string &amp;dni2) const</td></tr>
+<tr class="memdesc:aa4b16bd840bf7e655a3a73081243b9ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Obtiene las asignaturas que comparten dos estudiantes.  <br /></td></tr>
+<tr class="memitem:a6673f9dc18437c33e2847eb73a563389" id="r_a6673f9dc18437c33e2847eb73a563389"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a6673f9dc18437c33e2847eb73a563389">calificar</a> (std::string asig, const std::string &amp;dni, float nota, const std::string &amp;convocatoria)</td></tr>
+<tr class="memdesc:a6673f9dc18437c33e2847eb73a563389"><td class="mdescLeft">&#160;</td><td class="mdescRight">Califica a un estudiante en una asignatura.  <br /></td></tr>
+<tr class="memitem:a1fb1950905713e54ff88e050fe4be6fe" id="r_a1fb1950905713e54ff88e050fe4be6fe"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1fb1950905713e54ff88e050fe4be6fe">listarExpediente</a> (const std::string &amp;dni, std::ostream &amp;os=std::cout) const</td></tr>
+<tr class="memdesc:a1fb1950905713e54ff88e050fe4be6fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Muestra el expediente de un estudiante.  <br /></td></tr>
+<tr class="memitem:af2e3a03eee0e6241d1164303c85c2af4" id="r_af2e3a03eee0e6241d1164303c85c2af4"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#af2e3a03eee0e6241d1164303c85c2af4">notaMedia</a> (const std::string &amp;dni) const</td></tr>
+<tr class="memdesc:af2e3a03eee0e6241d1164303c85c2af4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcula la nota media de un estudiante.  <br /></td></tr>
+<tr class="memitem:a8f2fc2f740aae09394c3f998d8e73503" id="r_a8f2fc2f740aae09394c3f998d8e73503"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8f2fc2f740aae09394c3f998d8e73503">listarHistorial</a> (std::ostream &amp;os=std::cout) const</td></tr>
+<tr class="memdesc:a8f2fc2f740aae09394c3f998d8e73503"><td class="mdescLeft">&#160;</td><td class="mdescRight">Muestra el historial completo de movimientos.  <br /></td></tr>
+<tr class="memitem:a42f858156d761ebe5e7c2d2c14137738" id="r_a42f858156d761ebe5e7c2d2c14137738"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a42f858156d761ebe5e7c2d2c14137738">listarHistorialEstudiante</a> (const std::string &amp;dni, std::ostream &amp;os=std::cout) const</td></tr>
+<tr class="memdesc:a42f858156d761ebe5e7c2d2c14137738"><td class="mdescLeft">&#160;</td><td class="mdescRight">Muestra los movimientos de un estudiante.  <br /></td></tr>
+<tr class="memitem:a8b88d533b4f0406c26a63230daec789b" id="r_a8b88d533b4f0406c26a63230daec789b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a8b88d533b4f0406c26a63230daec789b">listarUltimos</a> (std::size_t n, std::ostream &amp;os=std::cout) const</td></tr>
+<tr class="memdesc:a8b88d533b4f0406c26a63230daec789b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Muestra los n movimientos más recientes.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Friends</h2></td></tr>
+<tr class="memitem:ad694d0ac863724a92715bb3b877364b1" id="r_ad694d0ac863724a92715bb3b877364b1"><td class="memItemLeft">std::istream &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad694d0ac863724a92715bb3b877364b1">operator&gt;&gt;</a> (std::istream &amp;is, <a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;sm)</td></tr>
+<tr class="memdesc:ad694d0ac863724a92715bb3b877364b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lee el sistema desde un flujo.  <br /></td></tr>
+<tr class="memitem:aa7305237b8df3aa21298a1a735428db6" id="r_aa7305237b8df3aa21298a1a735428db6"><td class="memItemLeft">std::ostream &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa7305237b8df3aa21298a1a735428db6">operator&lt;&lt;</a> (std::ostream &amp;os, const <a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;sm)</td></tr>
+<tr class="memdesc:aa7305237b8df3aa21298a1a735428db6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escribe el sistema en un flujo, con el mismo formato que operator&gt;&gt;.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Gestiona los estudiantes, asignaturas y la relación entre ellas. </p>
+<div class="textblock"><p>Gestiona los estudiantes, las asignaturas y la relación entre ellas. </p>
+<p>Estructuras elegidas y su eficiencia (n = elementos de la estructura):</p><ul>
+<li><b>estudiantes</b> (<span class="tt">map</span>): indexado por id; búsqueda, inserción y borrado en O(log n), y listados ya ordenados por id.</li>
+<li><b>asignaturas</b> (<span class="tt">set</span>): asignaturas únicas y ordenadas; búsqueda, inserción y borrado en O(log n).</li>
+<li><b>matriculas</b> (<span class="tt">map</span> de <span class="tt">set</span>): cada asignatura guarda los ids de sus estudiantes. El <span class="tt">set</span> evita duplicados y comprueba si un estudiante está matriculado en O(log n).</li>
+<li><b>expedientes</b> (<span class="tt">unordered_map</span> de <span class="tt">list</span>): acceso medio O(1) por estudiante, sin necesidad de orden porque ya lo aporta <span class="tt">estudiantes</span>. La <span class="tt">list</span> permite borrar calificaciones en medio en O(1) (en un <span class="tt">vector</span> sería O(n)) y añadir al final en O(1).</li>
+<li><b>historial</b> (<span class="tt">deque</span>): <span class="tt">push_back</span> y <span class="tt">pop_front</span> en O(1), para añadir movimientos y descartar el más antiguo al superar el tope, y acceso por índice en O(1), que aprovecha <a class="el" href="#a8b88d533b4f0406c26a63230daec789b" title="Muestra los n movimientos más recientes.">listarUltimos()</a>.</li>
+</ul>
+<p>Las calificaciones se conservan aunque el estudiante sea dado de baja, ya que forman parte de su historial. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
-<a id="adccef1593805d638273c57940223394a" name="adccef1593805d638273c57940223394a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adccef1593805d638273c57940223394a">&#9670;&#160;</a></span>crearAsignatura()</h2>
+<a id="aa4b16bd840bf7e655a3a73081243b9ac" name="aa4b16bd840bf7e655a3a73081243b9ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4b16bd840bf7e655a3a73081243b9ac">&#9670;&#160;</a></span>asignaturasComunes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">vector&lt; string &gt; SistemaMatriculas::asignaturasComunes </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni2</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Obtiene las asignaturas que comparten dos estudiantes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dni1</td><td>Id del primer estudiante. </td></tr>
+    <tr><td class="paramname">dni2</td><td>Id del segundo estudiante. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Vector con las asignaturas comunes. </dd></dl>
+
+</div>
+</div>
+<a id="a6673f9dc18437c33e2847eb73a563389" name="a6673f9dc18437c33e2847eb73a563389"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6673f9dc18437c33e2847eb73a563389">&#9670;&#160;</a></span>calificar()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SistemaMatriculas::calificar </td>
+          <td>(</td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>asig</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>nota</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>convocatoria</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Califica a un estudiante en una asignatura. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">asig</td><td>Id de la asignatura. </td></tr>
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+    <tr><td class="paramname">nota</td><td>Nota entre 0 y 10. </td></tr>
+    <tr><td class="paramname">convocatoria</td><td>Convocatoria del examen. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se ha guardado, false si no está matriculado, la nota es inválida o la calificación ya existe. </dd></dl>
+
+</div>
+</div>
+<a id="a216aa283714e0db77d3fbeec7d0a45bd" name="a216aa283714e0db77d3fbeec7d0a45bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a216aa283714e0db77d3fbeec7d0a45bd">&#9670;&#160;</a></span>crearAsignatura()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -144,7 +253,7 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool SistemaMatriculas::crearAsignatura </td>
           <td>(</td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>asig</em></span></td><td>)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>asig</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -153,16 +262,16 @@ Public Member Functions</h2></td></tr>
 <p>Añade una asignatura al sistema. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">asig</td><td>id de la asignatura. </td></tr>
+    <tr><td class="paramname">asig</td><td>Id de la asignatura. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Devuelve true si se ha insertado y false en caso contrario. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se ha insertado, false en caso contrario. </dd></dl>
 
 </div>
 </div>
-<a id="a60d39f617f9d2be36dece563d1a3a7a8" name="a60d39f617f9d2be36dece563d1a3a7a8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a60d39f617f9d2be36dece563d1a3a7a8">&#9670;&#160;</a></span>darAltaEstudiante()</h2>
+<a id="abd069f6d135899e2142eb07c1617ece2" name="abd069f6d135899e2142eb07c1617ece2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd069f6d135899e2142eb07c1617ece2">&#9670;&#160;</a></span>darAltaEstudiante()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -170,36 +279,36 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool SistemaMatriculas::darAltaEstudiante </td>
           <td>(</td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>nombre</em></span>, </td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>nombre</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>apellidos</em></span>&#160;)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>apellidos</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Introduce una estudiante al sistema. </p>
+<p>Da de alta a un estudiante. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dni</td><td>id del estudiante. </td></tr>
-    <tr><td class="paramname">nombre</td><td>nombre del estudiante. </td></tr>
-    <tr><td class="paramname">apellidos</td><td>apellidos del estudiante. </td></tr>
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+    <tr><td class="paramname">nombre</td><td>Nombre del estudiante. </td></tr>
+    <tr><td class="paramname">apellidos</td><td>Apellidos del estudiante. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Devuelve true si se ha insertado y false en caso contrario. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se ha insertado, false en caso contrario. </dd></dl>
 
 </div>
 </div>
-<a id="a588630ea10559e0d83984f9dfc4a7da1" name="a588630ea10559e0d83984f9dfc4a7da1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a588630ea10559e0d83984f9dfc4a7da1">&#9670;&#160;</a></span>darBajaEstudiante()</h2>
+<a id="a37ea408100dc28e4e9f658f71e08a0d4" name="a37ea408100dc28e4e9f658f71e08a0d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37ea408100dc28e4e9f658f71e08a0d4">&#9670;&#160;</a></span>darBajaEstudiante()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -207,25 +316,25 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool SistemaMatriculas::darBajaEstudiante </td>
           <td>(</td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span></td><td>)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina un estudiante del sistema. </p>
+<p>Da de baja a un estudiante, con sus matrículas y su expediente. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dni</td><td>id del estudiante. </td></tr>
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Devuelve true si se ha eliminado y false en caso contrario. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se ha eliminado, false en caso contrario. </dd></dl>
 
 </div>
 </div>
-<a id="a4b52af8210ab03f21e9272bdbebcf119" name="a4b52af8210ab03f21e9272bdbebcf119"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4b52af8210ab03f21e9272bdbebcf119">&#9670;&#160;</a></span>desmatricularEstudiante()</h2>
+<a id="aeb49d1bd88de184d1cf8aa63ef07f466" name="aeb49d1bd88de184d1cf8aa63ef07f466"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb49d1bd88de184d1cf8aa63ef07f466">&#9670;&#160;</a></span>desmatricularEstudiante()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -233,30 +342,30 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool SistemaMatriculas::desmatricularEstudiante </td>
           <td>(</td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>asig</em></span>, </td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>asig</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>&#160;)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Elimina un estudiante a una asignatura. </p>
+<p>Desmatricula a un estudiante de una asignatura. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">asig</td><td>id de la asignatura de la cual se desmatricula. </td></tr>
-    <tr><td class="paramname">dni</td><td>id del estudiante desmatriculado. </td></tr>
+    <tr><td class="paramname">asig</td><td>Id de la asignatura. </td></tr>
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Devuelve true si se ha eliminado y false en caso contrario. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se ha desmatriculado, false en caso contrario. </dd></dl>
 
 </div>
 </div>
-<a id="a2acc3ee4b1598357965b865ab03774aa" name="a2acc3ee4b1598357965b865ab03774aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2acc3ee4b1598357965b865ab03774aa">&#9670;&#160;</a></span>eliminarAsignatura()</h2>
+<a id="a7d5424f22e5b6210e110461e2f9a21d5" name="a7d5424f22e5b6210e110461e2f9a21d5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d5424f22e5b6210e110461e2f9a21d5">&#9670;&#160;</a></span>eliminarAsignatura()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -264,25 +373,213 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool SistemaMatriculas::eliminarAsignatura </td>
           <td>(</td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>asig</em></span></td><td>)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>asig</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Añade un estudiante al sistema. </p>
+<p>Elimina una asignatura, sus matrículas y sus calificaciones. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">asig</td><td>id de la asignatura. </td></tr>
+    <tr><td class="paramname">asig</td><td>Id de la asignatura. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Devuelve true si se ha eliminado y false en caso contrario. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se ha eliminado, false en caso contrario. </dd></dl>
 
 </div>
 </div>
-<a id="af7b667a65fece98efde5e4c5b41d4a2d" name="af7b667a65fece98efde5e4c5b41d4a2d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af7b667a65fece98efde5e4c5b41d4a2d">&#9670;&#160;</a></span>matricularEstudiante()</h2>
+<a id="ac536b0326d2e57258d510fbf36408cea" name="ac536b0326d2e57258d510fbf36408cea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac536b0326d2e57258d510fbf36408cea">&#9670;&#160;</a></span>listarAsigEstudiante()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SistemaMatriculas::listarAsigEstudiante </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::cout</span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lista las asignaturas de un estudiante. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+    <tr><td class="paramname">os</td><td>Flujo de salida. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si el estudiante existe, false en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="a3f2d601c22671687e611f82341011b0c" name="a3f2d601c22671687e611f82341011b0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f2d601c22671687e611f82341011b0c">&#9670;&#160;</a></span>listarAsignaturas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string SistemaMatriculas::listarAsignaturas </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lista las asignaturas del sistema. </p>
+<dl class="section return"><dt>Returns</dt><dd>Cadena con una asignatura por línea. </dd></dl>
+
+</div>
+</div>
+<a id="add7c238ae172ccb4dbefca2c94238cc4" name="add7c238ae172ccb4dbefca2c94238cc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add7c238ae172ccb4dbefca2c94238cc4">&#9670;&#160;</a></span>listarEstudiantes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string SistemaMatriculas::listarEstudiantes </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Lista los estudiantes del sistema. </p>
+<dl class="section return"><dt>Returns</dt><dd>Cadena con un estudiante por línea. </dd></dl>
+
+</div>
+</div>
+<a id="a1fb1950905713e54ff88e050fe4be6fe" name="a1fb1950905713e54ff88e050fe4be6fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fb1950905713e54ff88e050fe4be6fe">&#9670;&#160;</a></span>listarExpediente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool SistemaMatriculas::listarExpediente </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::cout</span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Muestra el expediente de un estudiante. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+    <tr><td class="paramname">os</td><td>Flujo de salida. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true si el estudiante existe, false en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="a8f2fc2f740aae09394c3f998d8e73503" name="a8f2fc2f740aae09394c3f998d8e73503"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f2fc2f740aae09394c3f998d8e73503">&#9670;&#160;</a></span>listarHistorial()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SistemaMatriculas::listarHistorial </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::cout</span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Muestra el historial completo de movimientos. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">os</td><td>Flujo de salida. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a42f858156d761ebe5e7c2d2c14137738" name="a42f858156d761ebe5e7c2d2c14137738"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42f858156d761ebe5e7c2d2c14137738">&#9670;&#160;</a></span>listarHistorialEstudiante()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int SistemaMatriculas::listarHistorialEstudiante </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::cout</span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Muestra los movimientos de un estudiante. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+    <tr><td class="paramname">os</td><td>Flujo de salida. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Número de movimientos del estudiante. </dd></dl>
+
+</div>
+</div>
+<a id="a8b88d533b4f0406c26a63230daec789b" name="a8b88d533b4f0406c26a63230daec789b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b88d533b4f0406c26a63230daec789b">&#9670;&#160;</a></span>listarUltimos()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void SistemaMatriculas::listarUltimos </td>
+          <td>(</td>
+          <td class="paramtype">std::size_t</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span><span class="paramdefsep"> = </span><span class="paramdefval">std::cout</span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Muestra los n movimientos más recientes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">n</td><td>Número de movimientos. </td></tr>
+    <tr><td class="paramname">os</td><td>Flujo de salida. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a40021b667340c05eff4ae4cb97c18875" name="a40021b667340c05eff4ae4cb97c18875"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40021b667340c05eff4ae4cb97c18875">&#9670;&#160;</a></span>matricularEstudiante()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -290,25 +587,130 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">bool SistemaMatriculas::matricularEstudiante </td>
           <td>(</td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>asig</em></span>, </td>
+          <td class="paramtype">std::string</td>          <td class="paramname"><span class="paramname"><em>asig</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>&#160;)</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Añade un estudiante a una asignatura. </p>
+<p>Matricula a un estudiante en una asignatura. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">asig</td><td>id de la asignatura en la que se matricula. </td></tr>
-    <tr><td class="paramname">dni</td><td>id del estudiante matriculado. </td></tr>
+    <tr><td class="paramname">asig</td><td>Id de la asignatura. </td></tr>
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Devuelve true si se ha insertado y false en caso contrario. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true si se ha matriculado, false en caso contrario. </dd></dl>
+
+</div>
+</div>
+<a id="af2e3a03eee0e6241d1164303c85c2af4" name="af2e3a03eee0e6241d1164303c85c2af4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2e3a03eee0e6241d1164303c85c2af4">&#9670;&#160;</a></span>notaMedia()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float SistemaMatriculas::notaMedia </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>dni</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcula la nota media de un estudiante. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dni</td><td>Id del estudiante. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>La nota media, o -1 si no tiene calificaciones. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="aa7305237b8df3aa21298a1a735428db6" name="aa7305237b8df3aa21298a1a735428db6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7305237b8df3aa21298a1a735428db6">&#9670;&#160;</a></span>operator&lt;&lt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::ostream &amp; operator&lt;&lt; </td>
+          <td>(</td>
+          <td class="paramtype">std::ostream &amp;</td>          <td class="paramname"><span class="paramname"><em>os</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sm</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Escribe el sistema en un flujo, con el mismo formato que operator&gt;&gt;. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">os</td><td>Flujo de salida. </td></tr>
+    <tr><td class="paramname">sm</td><td>Sistema a escribir. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>El flujo de salida. </dd></dl>
+
+</div>
+</div>
+<a id="ad694d0ac863724a92715bb3b877364b1" name="ad694d0ac863724a92715bb3b877364b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad694d0ac863724a92715bb3b877364b1">&#9670;&#160;</a></span>operator&gt;&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::istream &amp; operator&gt;&gt; </td>
+          <td>(</td>
+          <td class="paramtype">std::istream &amp;</td>          <td class="paramname"><span class="paramname"><em>is</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classSistemaMatriculas.html">SistemaMatriculas</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>sm</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lee el sistema desde un flujo. </p>
+<p>Cada asignatura va en una línea, seguida de sus estudiantes, uno por línea y con un tabulador delante. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">is</td><td>Flujo de entrada. </td></tr>
+    <tr><td class="paramname">sm</td><td>Sistema donde se guardan los datos. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>El flujo de entrada. </dd></dl>
 
 </div>
 </div>

@@ -1,4 +1,10 @@
 var searchData=
 [
-  ['operator_3c_0',['operator&lt;',['../classAsignatura.html#a8c0dbee6abf83331cdab4b5058539ad4',1,'Asignatura::operator&lt;()'],['../classEstudiante.html#a84d8f0f4841dddc2e1d2918386fab56f',1,'Estudiante::operator&lt;()']]]
+  ['listarasigestudiante_0',['listarAsigEstudiante',['../classSistemaMatriculas.html#ac536b0326d2e57258d510fbf36408cea',1,'SistemaMatriculas']]],
+  ['listarasignaturas_1',['listarAsignaturas',['../classSistemaMatriculas.html#a3f2d601c22671687e611f82341011b0c',1,'SistemaMatriculas']]],
+  ['listarestudiantes_2',['listarEstudiantes',['../classSistemaMatriculas.html#add7c238ae172ccb4dbefca2c94238cc4',1,'SistemaMatriculas']]],
+  ['listarexpediente_3',['listarExpediente',['../classSistemaMatriculas.html#a1fb1950905713e54ff88e050fe4be6fe',1,'SistemaMatriculas']]],
+  ['listarhistorial_4',['listarHistorial',['../classSistemaMatriculas.html#a8f2fc2f740aae09394c3f998d8e73503',1,'SistemaMatriculas']]],
+  ['listarhistorialestudiante_5',['listarHistorialEstudiante',['../classSistemaMatriculas.html#a42f858156d761ebe5e7c2d2c14137738',1,'SistemaMatriculas']]],
+  ['listarultimos_6',['listarUltimos',['../classSistemaMatriculas.html#a8b88d533b4f0406c26a63230daec789b',1,'SistemaMatriculas']]]
 ];

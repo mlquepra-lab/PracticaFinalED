@@ -5,7 +5,7 @@
 
 Para realizar esta práctica hemos utilizado Claude (Anthropic) mediante chat durante los días 5 y 6 de diciembre de 2026.
 
-Antes de utilizarlo, el equipo ya había planteado el diseño inicial de la práctica y desarrollado una primera versión de las clases `Estudiante`, `Asignatura`, `SistemaMatriculas`, `Calificacion`, `HistorialMatriculas` y `Companero`, además de pensar posibles métodos adicionales.
+Antes de utilizarlo, el equipo ya había planteado el diseño inicial de la práctica y desarrollado una primera versión de las clases `Estudiante`, `Asignatura`, `SistemaMatriculas`, `Calificacion` e `HistorialMatriculas`, además de pensar posibles métodos adicionales.
 
 El asistente se ha utilizado principalmente para revisar el código, localizar errores y resolver algunas dudas durante el desarrollo.
 
@@ -39,7 +39,7 @@ También preguntamos por las diferencias entre devolver `bool` o utilizar un tip
 Las funcionalidades que queríamos añadir fueron propuestas por el equipo. Consultamos al asistente para valorar qué estructuras de datos podían encajar mejor y cómo implementar algunas de ellas.
 
 Las funcionalidades trabajadas fueron:
-- Compañeros de asignaturas: utilizamos un `vector<Companero>` para guardar los resultados y un `map<string,int>` para contar las asignaturas que comparte cada estudiante. También planteamos un método para consultar las asignaturas comunes entre dos estudiantes.
+- Asignaturas comunes: utilizamos un `vector<string>` para guardar las asignaturas que comparte entre dos estudiantes.
 - Expediente académico: utilizamos un `unordered_map<string, list<Calificacion>>` para relacionar cada DNI con sus calificaciones. Consultamos cómo comprobar que un estudiante está matriculado, que la nota es válida y que no se repite una convocatoria, además de cómo calcular la nota media.
 - Historial de matrículas: utilizamos un `deque<HistorialMatriculas>` para guardar los últimos movimientos y limitar el número de registros almacenados. También consultamos cómo llevar un contador de orden en lugar de utilizar una fecha real.
 

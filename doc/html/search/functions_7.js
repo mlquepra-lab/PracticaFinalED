@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['setapellidos_0',['setApellidos',['../classEstudiante.html#aec9698e1c60cadb461087d80735d8651',1,'Estudiante']]],
-  ['setid_1',['setId',['../classEstudiante.html#aea008402101e2cbf653c4badc19bc104',1,'Estudiante']]],
-  ['setnombre_2',['setNombre',['../classAsignatura.html#ae057a81e71484205b94bad54ffa4e918',1,'Asignatura::setNombre()'],['../classEstudiante.html#a965fdaa5ea60f460c4fcc1ee2b82e51b',1,'Estudiante::setNombre()']]]
+  ['matricularestudiante_0',['matricularEstudiante',['../classSistemaMatriculas.html#a40021b667340c05eff4ae4cb97c18875',1,'SistemaMatriculas']]],
+  ['mostrar_1',['mostrar',['../classCalificacion.html#a86eb03fd34d2f840f8bca7a1731412bd',1,'Calificacion::mostrar()'],['../classHistorialMatriculas.html#a638eef2da42042b0e7f2afbb133e2b98',1,'HistorialMatriculas::mostrar()']]]
 ];

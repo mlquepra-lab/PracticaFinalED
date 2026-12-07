@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['daraltaestudiante_0',['darAltaEstudiante',['../classSistemaMatriculas.html#a60d39f617f9d2be36dece563d1a3a7a8',1,'SistemaMatriculas']]],
-  ['darbajaestudiante_1',['darBajaEstudiante',['../classSistemaMatriculas.html#a588630ea10559e0d83984f9dfc4a7da1',1,'SistemaMatriculas']]],
-  ['desmatricularestudiante_2',['desmatricularEstudiante',['../classSistemaMatriculas.html#a4b52af8210ab03f21e9272bdbebcf119',1,'SistemaMatriculas']]]
+  ['daraltaestudiante_0',['darAltaEstudiante',['../classSistemaMatriculas.html#abd069f6d135899e2142eb07c1617ece2',1,'SistemaMatriculas']]],
+  ['darbajaestudiante_1',['darBajaEstudiante',['../classSistemaMatriculas.html#a37ea408100dc28e4e9f658f71e08a0d4',1,'SistemaMatriculas']]],
+  ['desmatricularestudiante_2',['desmatricularEstudiante',['../classSistemaMatriculas.html#aeb49d1bd88de184d1cf8aa63ef07f466',1,'SistemaMatriculas']]]
 ];
