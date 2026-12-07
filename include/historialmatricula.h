@@ -16,10 +16,10 @@ using namespace std;
  */
 class HistorialMatriculas{
     private:
-        string dni;             ///< Id del estudiante.
-        string asignatura;      ///< Asignatura del movimiento.
-        string tipoMovimiento;  ///< "MATRICULA" o "BAJA".
-        string fecha;           ///< Fecha o número de orden.
+        string dni;
+        string asignatura;
+        string tipoMovimiento;
+        string fecha;
     public:
         /**
          * @brief Crea un movimiento.
