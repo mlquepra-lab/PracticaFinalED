@@ -1,0 +1,13 @@
+1 *
+2 *
+3 *
+4 *
+5 NO RESPETA EL FORMATO AL NO USAR INICIALIZACIÓN PREVIA -> BUG, deja matricular 2 veces en la misma asignatura 
+Matricular 2 veces en la misma asignatura pasan cosas -> Lo pone en el comentario, lo importante es lo otro para que tenga el formato
+6 LO MISMO
+7 Si no hay estudiantes la lista de estudiantes sale vacia
+8 Lo mismo con asignaturas
+9 *
+10 *
+11 CONVOCATORIA???
+12 NO SE COMO VA ESO DE LOS MOVIMIENTOS

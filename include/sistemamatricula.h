@@ -82,7 +82,7 @@ class SistemaMatriculas{
         * @param dni id del estudiante matriculado.
         * @return Devuelve true si se ha insertado y false en caso contrario.
         */
-        bool matricularEstudiante(const string& asig, const string& dni);
+        bool matricularEstudiante(string asig, const string& dni);
 
         /**
         * @brief Elimina un estudiante a una asignatura.
@@ -122,7 +122,7 @@ class SistemaMatriculas{
         // * Asignatura.
         // * Nota obtenida.
         // * Convocatoria o fecha de examen.
-        bool calificar(const string& asig, const string& dni, float nota, const string& convocatoria);
+        bool calificar(string asig, const string& dni, float nota, const string& convocatoria);
         bool listarExpediente(const string& dni, ostream& os = cout) const;
         float notaMedia(const string& dni) const;   // -1 si no tiene calificaciones
 

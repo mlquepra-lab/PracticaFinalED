@@ -97,8 +97,10 @@ bool SistemaMatriculas::eliminarAsignatura(const string& asig){
     return result;
 }
 
-bool SistemaMatriculas::matricularEstudiante(const string& asig, const string& dni){
+bool SistemaMatriculas::matricularEstudiante(string asig, const string& dni){
 
+    Asignatura asignatura(asig);
+    asig = asignatura.getNombre();
     bool result = false;
     // Si esta dado de alta
     if((estudiantes.find(dni) != estudiantes.end())){
@@ -264,9 +266,11 @@ vector<string> SistemaMatriculas::asignaturasComunes(const string& dni1, const s
 }
 
 
-bool SistemaMatriculas::calificar(const string& asig, const string& dni, float nota, const string& convocatoria){
+bool SistemaMatriculas::calificar(string asig, const string& dni, float nota, const string& convocatoria){
     bool result=false;
 
+    Asignatura asignatura(asig);
+    asig = asignatura.getNombre();
     auto it=matriculas.find(asig);
 
     if(it != matriculas.end() && it->second.find(dni) != it->second.end() && nota >= 0 && nota <= 10){
