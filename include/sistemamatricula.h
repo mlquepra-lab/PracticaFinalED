@@ -103,7 +103,7 @@ class SistemaMatriculas{
          * @param dni Id del estudiante.
          * @return true si se ha matriculado, false en caso contrario.
          */
-        bool matricularEstudiante(const std::string& asig, const std::string& dni);
+        bool matricularEstudiante(std::string asig, const std::string& dni);
 
         /**
          * @brief Desmatricula a un estudiante de una asignatura.
@@ -150,7 +150,7 @@ class SistemaMatriculas{
          * @return true si se ha guardado, false si no está matriculado, la nota
          *         es inválida o la calificación ya existe.
          */
-        bool calificar(const std::string& asig, const std::string& dni, float nota, const std::string& convocatoria);
+        bool calificar(std::string asig, const std::string& dni, float nota, const std::string& convocatoria);
 
         /**
          * @brief Muestra el expediente de un estudiante.
